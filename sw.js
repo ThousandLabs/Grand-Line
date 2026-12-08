@@ -1,7 +1,7 @@
 /* Grand Line — service worker : appli disponible hors ligne, mises à jour automatiques */
-const CACHE = 'grand-line-v8';
+const CACHE = 'grand-line-v9';
 const PREFIX = 'grand-line-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './app.js', './license.js', './logo.js', './data/base.js', './data/a1b.js', './data/a2b.js', './data/b1.js', './data/b2.js', './data/c1.js', './data/c1b.js', './data/c2.js', './data/d1.js', './data/d2.js', './data/d3.js', './data/d4.js', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './app.js', './license.js', './logo.js', './data/base.js', './data/a1b.js', './data/a2b.js', './data/b1.js', './data/b1b.js', './data/b2.js', './data/c1.js', './data/c1b.js', './data/c2.js', './data/d1.js', './data/d2.js', './data/d3.js', './data/d4.js', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const EXTRA = ['./data/decks.js','./data/more.js'];
 const OFFLINE = () => new Response(
         '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif;padding:24px;text-align:center"><h2>Hors ligne</h2><p>Ouvrez l\'appli une fois avec une connexion pour l\'activer hors ligne, puis réessayez.</p></body>',
