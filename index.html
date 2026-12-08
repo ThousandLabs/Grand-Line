@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grand Line</title>
+<meta name="claude:search" content="Application web d'apprentissage de l'anglais pour francophones, organisée en parcours du niveau A1 au C2 avec des unités de six leçons. On y fait des exercices de traduction, d'écoute, de phrases à reconstruire, de paires et d'expression orale, avec XP, série de jours, badges et flashcards à répétition espacée. Interface sobre aux tons sable, mer et soleil, dans l'esprit d'un cours de langue gamifié.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: encourageant, net, sans enfantillage
+   IDEA: un carnet de bord de navigation, chaque unité est une île du parcours
+   PICTURE: le parcours lui-même, îles reliées par une route en pointillés
+   COLOUR and TYPE: sable, mer turquoise profonde, soleil jaune ; Outfit + Inter
+   LAYOUT: barre d'état en haut, contenu en colonne, navigation en bas */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#0d181d);--card:light-dark(#fff,#15252c);--ink:light-dark(#14212b,#e8eef0);--mut:light-dark(#5b6a72,#97a9b1);--line:light-dark(#e7e0d1,#24363e);--sea:light-dark(#0e7486,#3cb6c6);--sea2:light-dark(#e2f1f3,#123139);--sun:#f2b705;--ok:light-dark(#2b8a3e,#5fd27a);--ko:light-dark(#c92a2a,#ff7b7b);--okbg:light-dark(#e7f6ea,#14301e);--kobg:light-dark(#fdeceb,#381a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.i{width:22px;height:22px;flex:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{font-family:Outfit;font-weight:700;font-size:20px;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--sun);display:block;box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+.stat{display:flex;align-items:center;gap:4px;font-weight:600;font-size:15px;white-space:nowrap}
+.stat.f{color:#e8590c}.stat.x{color:var(--sea)}.stat.b{color:#b08800}
+</style>
+<header class="top"><div class="wrap"><div class="brand"><i></i>Grand Line</div><span class="stat f" id="tS"></span><span class="stat x" id="tX"></span><span class="stat b" id="tB"></span></div></header>
+
+<style>
+main{padding:20px 0 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.btn{background:var(--sea);color:#fff;font-weight:600;border-radius:12px;padding:12px 20px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sun{background:var(--sun);color:#1d1600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mut{color:var(--mut)}.small{font-size:14px}
+.lvl{margin-bottom:18px}
+.lvl>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:16px;background:var(--sea);color:#fff}
+.lvl>summary::-webkit-details-marker{display:none}
+.lvl.lk>summary{background:var(--card);color:var(--mut);border:1px solid var(--line)}
+.lvl>summary b{font-family:Outfit;font-size:26px}
+.lvl>summary span{font-size:14px;opacity:.9}
+.lvl>summary .pc{margin-left:auto;font-weight:600}
+.units{position:relative;padding:14px 0 0 26px}
+.units::before{content:"";position:absolute;left:11px;top:14px;bottom:8px;border-left:2px dashed var(--line)}
+.unit{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.unit::before{content:"";position:absolute;left:-21px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--line);border:2px solid var(--bg)}
+.unit.on::before{background:var(--sun)}.unit.ok::before{background:var(--sea)}
+.unit h3{font-size:18px;margin-bottom:2px}
+.unit .n{font-size:13px;color:var(--mut);font-weight:600}
+.unit details{margin-top:6px;font-size:14px;color:var(--mut)}
+.unit details summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--sea);font-weight:600}
+.ls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.lb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2px solid var(--line);color:var(--mut)}
+.lb.d{background:var(--sea);border-color:var(--sea);color:#fff}
+.lb.c{border-color:var(--sun);background:var(--sun);color:#1d1600;box-shadow:0 0 0 5px color-mix(in srgb,var(--sun) 30%,transparent)}
+.lb:disabled{opacity:.5;cursor:default}
+.lb.last{border-radius:12px}
+.ex{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+.hero{display:grid;gap:12px;background:var(--sea2);border-color:transparent}
+.hero h2{font-size:24px}
+</style>
+<main><div class="wrap" id="v"></div></main>
+
+<style>
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.bot button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);padding:6px 10px;min-width:64px;border-radius:12px}
+nav.bot button.a{color:var(--sea);background:var(--sea2)}
+</style>
+<nav class="bot" id="nav"></nav>
+
+<style>
+#lz{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
+#lz[hidden]{display:none}
+.lh{display:flex;align-items:center;gap:12px;padding:14px 16px;max-width:760px;width:100%;margin:0 auto}
+.bar{flex:1;height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sea);border-radius:9px;transition:width .35s}
+#lzb{flex:1;overflow-y:auto;padding:10px 16px 20px;max-width:760px;width:100%;margin:0 auto}
+.lockd{pointer-events:none}
+.hint{font-weight:600;color:var(--mut);margin:6px 0 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{background:var(--sun);color:#1d1600;font-size:12px;padding:2px 8px;border-radius:6px}
+.prompt{display:flex;align-items:center;gap:12px;font-size:clamp(22px,5vw,30px);font-family:Outfit;font-weight:600;margin-bottom:18px;flex-wrap:wrap}
+.prompt.big{justify-content:center;padding:20px 0}
+.aud{background:var(--sea);color:#fff;border-radius:14px;min-width:48px;height:48px;display:inline-grid;place-items:center;padding:0 12px;font-size:15px;font-family:Inter;font-weight:600}
+.aud.xl{width:88px;height:88px;border-radius:24px}.aud.xl .i{width:40px;height:40px}
+.opts{display:grid;gap:10px}
+.opt,.pb,.tile{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;min-height:52px;text-align:left;font-size:17px;box-shadow:0 2px 0 var(--line)}
+.opt.s,.pb.s{border-color:var(--sea);background:var(--sea2)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pairs>div{display:grid;gap:10px;align-content:start}
+.pb.dn{opacity:.3;pointer-events:none}.pb.no{border-color:var(--ko);background:var(--kobg)}
+.ans{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:16px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.tile{padding:8px 14px;min-height:44px;font-size:16px}
+.tile.u{visibility:hidden}
+#inp{width:100%;font-size:17px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.sub{color:var(--mut);margin:0 0 12px}
+.mic{display:flex;align-items:center;gap:10px;margin:14px 0;background:var(--sun);color:#1d1600;font-weight:600;border-radius:16px;padding:16px 22px}
+.mic.on{outline:4px solid color-mix(in srgb,var(--sun) 40%,transparent)}
+.fb{border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.fb>div,.fb>.fin{max-width:760px;margin:0 auto}
+.fb .in{max-width:760px;margin:0 auto;display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.fb.good{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--kobg);color:var(--ko)}
+.fb .fbt{display:flex;gap:10px;align-items:flex-start;margin-right:auto}
+.fb .fbt p{margin:2px 0 0;color:var(--ink)}
+.fb.good .btn{background:var(--ok)}.fb.bad .btn{background:var(--ko)}
+.res{text-align:center;padding:30px 0;display:grid;gap:16px;justify-items:center}
+.res h2{font-size:32px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.tl b{display:block;font-family:Outfit;font-size:28px}
+.tl span{font-size:13px;color:var(--mut)}
+.fc{min-height:220px;display:grid;place-items:center;text-align:center;gap:10px;font-family:Outfit;font-size:clamp(24px,6vw,34px);font-weight:600}
+.fc .bk{font-size:22px;color:var(--sea);border-top:1px solid var(--line);padding-top:14px;width:100%}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gr button{border-radius:12px;padding:10px 4px;font-weight:600;color:#fff;min-height:56px;font-size:14px;line-height:1.2}
+.gr small{display:block;font-weight:400;opacity:.85}
+</style>
+<div id="lz" hidden><div class="lh"><button id="lzx" aria-label="Quitter">${'x'}</button><div class="bar" id="lzbar"><i></i></div></div><div id="lzb"></div><div class="fb" id="fb"></div></div>
+
+<style>
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:12px;color:var(--mut)}
+.bars i{display:block;width:100%;background:var(--sea);border-radius:6px 6px 2px 2px;min-height:3px}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bdg{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}
+.bdg .i{color:var(--sun);width:30px;height:30px}.bdg.no{opacity:.4}.bdg.no .i{color:var(--mut)}
+.bdg b{display:block;font-size:14px}.bdg span{font-size:12px;color:var(--mut)}
+label.f{display:grid;gap:6px;margin-bottom:12px;font-weight:600;font-size:15px}
+.fld{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+textarea.fld{min-height:90px}
+.list{display:grid;gap:6px;max-height:320px;overflow:auto}
+.li{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
+.li span{flex:1}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:30;max-width:90vw}
+.gd details{border-bottom:1px solid var(--line);padding:10px 0}.gd summary{font-weight:600;cursor:pointer}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:10px 0 20px}
+footer a{color:var(--sea)}
+</style>
+
+<script>
+{
+const RAW={
+A1:[
+"Salutations|Hello est neutre, Hi est familier. Good morning s'utilise jusqu'à midi.|hello=bonjour;goodbye=au revoir;please=s'il vous plaît;thank you=merci;yes=oui;no=non;good morning=bonjour (le matin);good night=bonne nuit|Hello, how are you?=Bonjour, comment allez-vous ?;I am fine, thank you.=Je vais bien, merci.;Good night, see you tomorrow.=Bonne nuit, à demain.;Nice to meet you.=Ravi de vous rencontrer.",
+"Se présenter|On dit I am (je suis) et My name is (je m'appelle).|name=nom;age=âge;student=étudiant;friend=ami;city=ville;country=pays;live=habiter;from=de (origine)|My name is Awa.=Je m'appelle Awa.;I am a student.=Je suis étudiant.;I live in Dakar.=J'habite à Dakar.;Where are you from?=D'où viens-tu ?",
+"Les nombres|De 13 à 19, on ajoute -teen : thirteen, fourteen, fifteen.|one=un;two=deux;three=trois;four=quatre;five=cinq;ten=dix;twelve=douze;twenty=vingt|I have two brothers.=J'ai deux frères.;She is twenty years old.=Elle a vingt ans.;I need five minutes.=J'ai besoin de cinq minutes.;There are twelve students.=Il y a douze étudiants.",
+"La famille|Pour la possession, on ajoute 's : my father's car (la voiture de mon père).|mother=mère;father=père;sister=sœur;brother=frère;son=fils;daughter=fille (enfant);uncle=oncle;aunt=tante|This is my mother.=Voici ma mère.;My brother is tall.=Mon frère est grand.;I love my family.=J'aime ma famille.;My aunt lives in Thiès.=Ma tante habite à Thiès.",
+"Les couleurs|L'adjectif se place avant le nom : a red car.|red=rouge;blue=bleu;green=vert;yellow=jaune;black=noir;white=blanc;orange=orange;grey=gris|The sky is blue.=Le ciel est bleu.;I have a black bag.=J'ai un sac noir.;Her dress is yellow.=Sa robe est jaune.;What is your favourite colour?=Quelle est ta couleur préférée ?",
+"Jours et mois|Les jours et les mois prennent une majuscule : Monday, January.|Monday=lundi;Tuesday=mardi;Wednesday=mercredi;Friday=vendredi;Sunday=dimanche;January=janvier;week=semaine;month=mois|Today is Monday.=Aujourd'hui, c'est lundi.;I work on Friday.=Je travaille vendredi.;My birthday is in January.=Mon anniversaire est en janvier.;See you next week.=À la semaine prochaine.",
+"L'heure|It's half past two = il est deux heures et demie. O'clock = heure pile.|time=heure (moment);hour=heure (durée);minute=minute;morning=matin;afternoon=après-midi;evening=soir;early=tôt;late=en retard|What time is it?=Quelle heure est-il ?;It is three o'clock.=Il est trois heures.;I wake up early.=Je me réveille tôt.;You are late.=Tu es en retard.",
+"La nourriture|Some dans les phrases affirmatives, any dans les questions et négations.|bread=pain;rice=riz;fish=poisson;chicken=poulet;meat=viande;egg=œuf;fruit=fruit;cheese=fromage|I eat rice every day.=Je mange du riz tous les jours.;Do you like fish?=Aimes-tu le poisson ?;I would like some bread.=Je voudrais du pain.;There are no eggs.=Il n'y a pas d'œufs.",
+"Les boissons|Would you like...? est la façon polie de proposer quelque chose.|water=eau;milk=lait;juice=jus;tea=thé;coffee=café;cup=tasse;glass=verre;bottle=bouteille|Can I have a glass of water?=Puis-je avoir un verre d'eau ?;I drink milk in the morning.=Je bois du lait le matin.;Would you like some tea?=Voulez-vous du thé ?;This juice is cold.=Ce jus est froid.",
+"La maison|There is (singulier) et there are (pluriel) = il y a.|house=maison;room=pièce;kitchen=cuisine;bedroom=chambre;door=porte;window=fenêtre;table=table;chair=chaise|My house has three rooms.=Ma maison a trois pièces.;The kitchen is small.=La cuisine est petite.;Close the door, please.=Ferme la porte, s'il te plaît.;There is a chair in my bedroom.=Il y a une chaise dans ma chambre.",
+"Les vêtements|Trousers, jeans et shorts sont toujours au pluriel.|shirt=chemise;trousers=pantalon;shoes=chaussures;dress=robe;hat=chapeau;jacket=veste;socks=chaussettes;wear=porter (un vêtement)|I wear a white shirt.=Je porte une chemise blanche.;These shoes are new.=Ces chaussures sont neuves.;Her jacket is too big.=Sa veste est trop grande.;Put on your hat.=Mets ton chapeau.",
+"Le corps|Pour une douleur : my head hurts, I have a headache.|head=tête;hand=main;eye=œil;mouth=bouche;leg=jambe;foot=pied;arm=bras;hair=cheveux|My head hurts.=J'ai mal à la tête.;Wash your hands.=Lave-toi les mains.;She has long hair.=Elle a les cheveux longs.;He broke his arm.=Il s'est cassé le bras.",
+"Les métiers|Devant un métier, on met a ou an : She is a doctor.|doctor=médecin;teacher=professeur;nurse=infirmier;driver=chauffeur;farmer=agriculteur;engineer=ingénieur;job=emploi;work=travailler|My father is a driver.=Mon père est chauffeur.;She is a nurse.=Elle est infirmière.;I want to be an engineer.=Je veux être ingénieur.;Where do you work?=Où travailles-tu ?",
+"La ville|Near = près de, far from = loin de.|street=rue;market=marché;bank=banque;hospital=hôpital;shop=magasin;mosque=mosquée;church=église;beach=plage|The market is near my house.=Le marché est près de chez moi.;Is there a bank here?=Y a-t-il une banque ici ?;The beach is far from the city.=La plage est loin de la ville.;I go to the shop.=Je vais au magasin.",
+"Les transports|On dit by bus, by car, mais on foot (à pied).|bus=bus;car=voiture;train=train;plane=avion;taxi=taxi;bike=vélo;ticket=billet;station=gare|I go to school by bus.=Je vais à l'école en bus.;The train is late.=Le train est en retard.;I need a ticket.=J'ai besoin d'un billet.;I go to work on foot.=Je vais au travail à pied.",
+"La météo|On utilise it pour la météo : it is hot, it is raining.|hot=chaud;cold=froid;rain=pluie;sun=soleil;wind=vent;cloud=nuage;weather=temps (météo);season=saison|It is very hot today.=Il fait très chaud aujourd'hui.;It is raining.=Il pleut.;What is the weather like?=Quel temps fait-il ?;The wind is strong.=Le vent est fort.",
+"Les animaux|Pluriels irréguliers : sheep reste sheep, mouse devient mice.|dog=chien;cat=chat;horse=cheval;sheep=mouton;cow=vache;bird=oiseau;lion=lion;goat=chèvre|I have a dog.=J'ai un chien.;The cat is sleeping.=Le chat dort.;Birds can fly.=Les oiseaux peuvent voler.;We have three sheep.=Nous avons trois moutons.",
+"L'école|Pour les matières, pas d'article : I study English.|book=livre;pen=stylo;class=classe;lesson=leçon;homework=devoirs;exam=examen;learn=apprendre;read=lire|I read a book.=Je lis un livre.;We have an exam tomorrow.=Nous avons un examen demain.;Do your homework.=Fais tes devoirs.;I learn English.=J'apprends l'anglais.",
+"Les loisirs|Après like, love et hate, le verbe prend souvent -ing.|football=football;music=musique;game=jeu;film=film;dance=danser;swim=nager;play=jouer;watch=regarder|I like playing football.=J'aime jouer au football.;She loves music.=Elle adore la musique.;We watch a film.=Nous regardons un film.;Can you swim?=Sais-tu nager ?",
+"Au restaurant|I would like est plus poli que I want.|menu=menu;waiter=serveur;bill=addition;order=commander;dish=plat;spoon=cuillère;fork=fourchette;knife=couteau|Can I see the menu?=Puis-je voir le menu ?;I would like the chicken.=Je voudrais le poulet.;The bill, please.=L'addition, s'il vous plaît.;This dish is delicious.=Ce plat est délicieux.",
+"Faire les courses|How much pour un prix ou une quantité non comptable, how many pour ce qui se compte.|price=prix;cheap=bon marché;expensive=cher;buy=acheter;sell=vendre;money=argent;pay=payer;bag=sac|How much is it?=Combien ça coûte ?;This phone is too expensive.=Ce téléphone est trop cher.;I want to buy a bag.=Je veux acheter un sac.;Can I pay later?=Puis-je payer plus tard ?",
+"La routine|Au présent simple, on ajoute -s à la 3e personne : she works.|wake up=se réveiller;get up=se lever;wash=se laver;eat=manger;go=aller;sleep=dormir;always=toujours;never=jamais|I wake up at six.=Je me réveille à six heures.;She always eats breakfast.=Elle prend toujours son petit-déjeuner.;He never sleeps late.=Il ne se couche jamais tard.;We go to school together.=Nous allons à l'école ensemble.",
+"Le verbe to be|I am, you are, he/she/it is, we/they are.|happy=content;sad=triste;tired=fatigué;hungry=affamé;ready=prêt;busy=occupé;sick=malade;angry=en colère|I am tired.=Je suis fatigué.;Are you ready?=Es-tu prêt ?;They are busy today.=Ils sont occupés aujourd'hui.;She is not sick.=Elle n'est pas malade.",
+"Le verbe to have|I have, he has. À la négation : I don't have, he doesn't have.|have=avoir;phone=téléphone;key=clé;computer=ordinateur;wallet=portefeuille;umbrella=parapluie;idea=idée;problem=problème|I have a new phone.=J'ai un nouveau téléphone.;He has a problem.=Il a un problème.;Do you have the key?=As-tu la clé ?;I don't have an umbrella.=Je n'ai pas de parapluie.",
+"Pays et nationalités|Les nationalités prennent une majuscule : Senegalese, French.|Senegal=Sénégal;England=Angleterre;Spain=Espagne;Senegalese=sénégalais;French=français;English=anglais;American=américain;language=langue|I am Senegalese.=Je suis sénégalais.;She speaks French and English.=Elle parle français et anglais.;He comes from England.=Il vient d'Angleterre.;How many languages do you speak?=Combien de langues parles-tu ?",
+"Les adjectifs|Les adjectifs anglais ne s'accordent jamais : big cars.|big=grand;small=petit;new=nouveau;old=vieux;beautiful=beau;easy=facile;difficult=difficile;fast=rapide|This test is easy.=Ce test est facile.;My car is old.=Ma voiture est vieille.;It is a beautiful city.=C'est une belle ville.;English is not difficult.=L'anglais n'est pas difficile.",
+"Prépositions de lieu|In = dans, on = sur, under = sous, next to = à côté de.|in=dans;on=sur;under=sous;behind=derrière;next to=à côté de;between=entre;in front of=devant;inside=à l'intérieur|The book is on the table.=Le livre est sur la table.;The cat is under the bed.=Le chat est sous le lit.;I sit next to Fatou.=Je m'assois à côté de Fatou.;The car is in front of the house.=La voiture est devant la maison.",
+"Téléphone et internet|Call = appeler, text = envoyer un SMS.|call=appeler;message=message;internet=internet;screen=écran;battery=batterie;password=mot de passe;download=télécharger;charge=charger|Call me tonight.=Appelle-moi ce soir.;My battery is low.=Ma batterie est faible.;I forgot my password.=J'ai oublié mon mot de passe.;Send me a message.=Envoie-moi un message.",
+"Les sentiments|Feel + adjectif : I feel good, I feel bad.|love=aimer;hate=détester;feel=se sentir;afraid=effrayé;proud=fier;bored=ennuyé;surprised=surpris;worried=inquiet|I feel happy today.=Je me sens heureux aujourd'hui.;She is afraid of dogs.=Elle a peur des chiens.;My mother is proud of me.=Ma mère est fière de moi.;Don't be worried.=Ne t'inquiète pas.",
+"Une journée complète|Révision : présent simple, to be, to have et les mots du niveau A1.|day=jour;night=nuit;today=aujourd'hui;tomorrow=demain;yesterday=hier;now=maintenant;often=souvent;sometimes=parfois|I often go to the market.=Je vais souvent au marché.;Tomorrow is Saturday.=Demain, c'est samedi.;Sometimes I watch TV at night.=Parfois je regarde la télé le soir.;What do you do today?=Que fais-tu aujourd'hui ?"
+],
+A2:[
+"Le passé (verbes réguliers)|Verbes réguliers : on ajoute -ed. I worked, she played.|worked=a travaillé;played=a joué;watched=a regardé;visited=a visité;cooked=a cuisiné;called=a appelé;last night=hier soir;last week=la semaine dernière|I worked yesterday.=J'ai travaillé hier.;We watched a film last night.=Nous avons regardé un film hier soir.;She visited her aunt.=Elle a rendu visite à sa tante.;Did you call him?=L'as-tu appelé ?",
+"Le passé (verbes irréguliers)|Les irréguliers changent de forme : go devient went, see devient saw.|went=est allé;saw=a vu;ate=a mangé;took=a pris;bought=a acheté;came=est venu;wrote=a écrit;found=a trouvé|I went to Saint-Louis.=Je suis allé à Saint-Louis.;She bought a new dress.=Elle a acheté une nouvelle robe.;We ate at the restaurant.=Nous avons mangé au restaurant.;I found my keys.=J'ai trouvé mes clés.",
+"Voyager|Book = réserver. Trip = voyage, journey = trajet.|trip=voyage;passport=passeport;luggage=bagages;airport=aéroport;flight=vol;book=réserver;arrive=arriver;leave=partir|I booked a flight to Paris.=J'ai réservé un vol pour Paris.;Where is my passport?=Où est mon passeport ?;The plane leaves at noon.=L'avion part à midi.;We arrived late.=Nous sommes arrivés tard.",
+"À l'hôtel|I would like to... pour une demande polie.|reservation=réservation;reception=réception;key card=carte-clé;breakfast=petit-déjeuner;check in=s'enregistrer;stay=séjourner;clean=propre;included=inclus|I have a reservation.=J'ai une réservation.;Is breakfast included?=Le petit-déjeuner est-il inclus ?;I would like to stay two nights.=Je voudrais rester deux nuits.;The room is very clean.=La chambre est très propre.",
+"Chez le médecin|Should = devrait, pour un conseil : you should rest.|fever=fièvre;cough=toux;pain=douleur;medicine=médicament;rest=se reposer;pharmacy=pharmacie;appointment=rendez-vous;better=mieux|I have a fever.=J'ai de la fièvre.;You should rest.=Tu devrais te reposer.;Take this medicine twice a day.=Prends ce médicament deux fois par jour.;I feel better now.=Je me sens mieux maintenant.",
+"Le monde du travail|Colleague = collègue, boss = patron.|office=bureau;colleague=collègue;boss=patron;meeting=réunion;salary=salaire;company=entreprise;customer=client;deadline=date limite|I have a meeting at ten.=J'ai une réunion à dix heures.;My boss is very kind.=Mon patron est très gentil.;The deadline is tomorrow.=La date limite est demain.;She works for a big company.=Elle travaille pour une grande entreprise.",
+"Le futur|Will pour une décision ou une prédiction, going to pour un projet déjà prévu.|maybe=peut-être;plan=projet;soon=bientôt;later=plus tard;next year=l'année prochaine;future=avenir;hope=espérer;decide=décider|I will call you later.=Je t'appellerai plus tard.;We are going to travel next year.=Nous allons voyager l'année prochaine.;I hope it will be sunny.=J'espère qu'il fera beau.;She decided to study medicine.=Elle a décidé d'étudier la médecine.",
+"Les comparatifs|Mot court : -er than (taller than). Mot long : more ... than.|taller=plus grand;cheaper=moins cher;faster=plus rapide;worse=pire;more=plus;less=moins;than=que;easier=plus facile|My brother is taller than me.=Mon frère est plus grand que moi.;This phone is cheaper.=Ce téléphone est moins cher.;The train is faster than the bus.=Le train est plus rapide que le bus.;English is easier than Chinese.=L'anglais est plus facile que le chinois.",
+"Les superlatifs|The + -est (the tallest) ou the most + adjectif long.|the best=le meilleur;the worst=le pire;the biggest=le plus grand;the oldest=le plus âgé;the most=le plus;the least=le moins;famous=célèbre;important=important|He is the best player.=C'est le meilleur joueur.;This is the biggest city in Senegal.=C'est la plus grande ville du Sénégal.;She is the oldest in the family.=C'est la plus âgée de la famille.;It is the most important day.=C'est le jour le plus important.",
+"Le shopping|Can I try it on? = Puis-je l'essayer ?|size=taille;try on=essayer;fit=aller (taille);discount=réduction;sale=soldes;receipt=reçu;change=monnaie;cash=espèces|Can I try it on?=Puis-je l'essayer ?;It doesn't fit me.=Ça ne me va pas.;Do you have a smaller size?=Avez-vous une taille plus petite ?;I will pay in cash.=Je vais payer en espèces.",
+"Demander son chemin|Turn left, turn right, go straight on = continuez tout droit.|left=gauche;right=droite;straight on=tout droit;corner=coin;crossroads=carrefour;map=carte;lost=perdu;far=loin|Turn left at the corner.=Tournez à gauche au coin.;Go straight on.=Continuez tout droit.;I am lost.=Je suis perdu.;Is it far from here?=Est-ce loin d'ici ?",
+"Le sport|Play pour les sports de ballon, go pour les activités en -ing (go running).|team=équipe;player=joueur;match=match;win=gagner;lose=perdre;score=marquer;coach=entraîneur;train=s'entraîner|Our team won the match.=Notre équipe a gagné le match.;He scored two goals.=Il a marqué deux buts.;I train every morning.=Je m'entraîne tous les matins.;They lost again.=Ils ont encore perdu.",
+"Musique et films|Series garde la même forme au pluriel.|song=chanson;singer=chanteur;actor=acteur;series=série;episode=épisode;concert=concert;listen=écouter;funny=drôle|I listen to this song every day.=J'écoute cette chanson tous les jours.;The actor is very famous.=L'acteur est très célèbre.;This series is funny.=Cette série est drôle.;We went to a concert.=Nous sommes allés à un concert.",
+"Fêtes et célébrations|Happy birthday = joyeux anniversaire, congratulations = félicitations.|party=fête;gift=cadeau;wedding=mariage;birthday=anniversaire;invite=inviter;celebrate=célébrer;guest=invité;congratulations=félicitations|I invited my friends to the party.=J'ai invité mes amis à la fête.;Thank you for the gift.=Merci pour le cadeau.;We celebrate Tabaski together.=Nous célébrons la Tabaski ensemble.;Congratulations on your wedding!=Félicitations pour ton mariage !",
+"Nature et environnement|Recycle = recycler, protect = protéger.|tree=arbre;sea=mer;river=fleuve;forest=forêt;plastic=plastique;rubbish=déchets;protect=protéger;planet=planète|We must protect the planet.=Nous devons protéger la planète.;There is plastic in the sea.=Il y a du plastique dans la mer.;The river is very long.=Le fleuve est très long.;Don't throw rubbish here.=Ne jette pas de déchets ici.",
+"Le logement|Rent = loyer ou louer. Landlord = propriétaire.|rent=loyer;flat=appartement;landlord=propriétaire;neighbour=voisin;floor=étage;furniture=meubles;move=déménager;quiet=calme|The rent is too high.=Le loyer est trop élevé.;My flat is on the second floor.=Mon appartement est au deuxième étage.;Our neighbours are quiet.=Nos voisins sont calmes.;We moved last month.=Nous avons déménagé le mois dernier.",
+"Argent et banque|Save = économiser, spend = dépenser, borrow = emprunter, lend = prêter.|save=économiser;spend=dépenser;borrow=emprunter;lend=prêter;account=compte;loan=prêt;budget=budget;debt=dette|I save money every month.=J'économise de l'argent chaque mois.;Can you lend me some money?=Peux-tu me prêter de l'argent ?;I spent too much.=J'ai trop dépensé.;Make a budget.=Fais un budget.",
+"Les réseaux sociaux|Post = publier, share = partager, follow = suivre.|post=publier;share=partager;follow=suivre;like=aimer (une publication);comment=commentaire;profile=profil;video=vidéo;online=en ligne|I posted a photo.=J'ai publié une photo.;Follow me on Instagram.=Suis-moi sur Instagram.;Share this video.=Partage cette vidéo.;She is always online.=Elle est toujours en ligne.",
+"Can, must, have to|Must = obligation personnelle, have to = obligation extérieure, can = capacité ou permission.|can=pouvoir;must=devoir;have to=être obligé de;could=pourrait;allowed=autorisé;forbidden=interdit;rule=règle;need=avoir besoin de|You must wear a helmet.=Tu dois porter un casque.;I have to work on Saturday.=Je dois travailler samedi.;Can I sit here?=Puis-je m'asseoir ici ?;Smoking is forbidden.=Il est interdit de fumer.",
+"Le présent continu|Be + verbe en -ing pour une action en cours : I am eating.|right now=en ce moment;wait=attendre;look for=chercher;talk=parler;study=étudier;cook=cuisiner;build=construire;again=encore|I am waiting for the bus.=J'attends le bus.;What are you doing right now?=Que fais-tu en ce moment ?;She is looking for her phone.=Elle cherche son téléphone.;It is raining again.=Il pleut encore.",
+"Cuisine et recettes|Les verbes de recette : boil, fry, cut, mix.|boil=faire bouillir;fry=frire;cut=couper;mix=mélanger;salt=sel;pepper=poivre;oil=huile;sugar=sucre|Boil the water first.=Fais d'abord bouillir l'eau.;Cut the meat into pieces.=Coupe la viande en morceaux.;Add a little salt.=Ajoute un peu de sel.;Mix the sugar and the milk.=Mélange le sucre et le lait.",
+"Les relations|Get married = se marier, get on well with = bien s'entendre avec.|husband=mari;wife=épouse;boyfriend=petit ami;girlfriend=petite amie;married=marié;single=célibataire;trust=faire confiance;argue=se disputer|My sister got married last year.=Ma sœur s'est mariée l'année dernière.;I get on well with my cousin.=Je m'entends bien avec mon cousin.;Do you trust him?=Lui fais-tu confiance ?;They often argue.=Ils se disputent souvent.",
+"Le caractère|Kind = gentil, mean = méchant, shy = timide.|kind=gentil;mean=méchant;shy=timide;lazy=paresseux;honest=honnête;polite=poli;rude=impoli;clever=intelligent|My teacher is very kind.=Mon professeur est très gentil.;Don't be lazy.=Ne sois pas paresseux.;He is honest and polite.=Il est honnête et poli.;She is shy with strangers.=Elle est timide avec les inconnus.",
+"Médias et actualités|News est indénombrable : the news is good.|news=actualités;newspaper=journal;article=article;journalist=journaliste;radio=radio;report=reportage;event=événement;public=public|I read the news every morning.=Je lis les actualités tous les matins.;The journalist wrote an article.=Le journaliste a écrit un article.;Did you hear the news?=As-tu entendu la nouvelle ?;The event was on the radio.=L'événement est passé à la radio.",
+"Plans et invitations|Let's... pour proposer, How about...? pour suggérer.|free=libre;available=disponible;join=rejoindre;meet=retrouver;tonight=ce soir;weekend=week-end;cancel=annuler;agree=être d'accord|Are you free tonight?=Es-tu libre ce soir ?;Let's meet at the café.=Retrouvons-nous au café.;Do you want to join us?=Veux-tu te joindre à nous ?;I had to cancel the meeting.=J'ai dû annuler la réunion.",
+"Problèmes et solutions|What's wrong? = Qu'est-ce qui ne va pas ?|broken=cassé;fix=réparer;help=aider;mistake=erreur;solution=solution;wrong=faux;check=vérifier;try=essayer|My phone is broken.=Mon téléphone est cassé.;Can you help me?=Peux-tu m'aider ?;I made a mistake.=J'ai fait une erreur.;Let's try another solution.=Essayons une autre solution.",
+"Études et université|Degree = diplôme universitaire, graduate = obtenir son diplôme.|university=université;degree=diplôme;subject=matière;grade=note;pass=réussir (un examen);fail=échouer;graduate=obtenir son diplôme;scholarship=bourse|I study accounting at university.=J'étudie la comptabilité à l'université.;She passed all her exams.=Elle a réussi tous ses examens.;He got a scholarship.=Il a obtenu une bourse.;What is your favourite subject?=Quelle est ta matière préférée ?",
+"Already, yet, just|Already (déjà) à l'affirmatif, yet (encore) à la négation et en question.|already=déjà;yet=encore (négation);just=venir de;ever=déjà (question);since=depuis;for=pendant;recently=récemment;still=toujours (encore)|I have already eaten.=J'ai déjà mangé.;She hasn't arrived yet.=Elle n'est pas encore arrivée.;I have just finished.=Je viens de finir.;Have you ever been to Ghana?=Es-tu déjà allé au Ghana ?",
+"Les phrasal verbs|Verbe + particule = nouveau sens : give up = abandonner.|give up=abandonner;look after=s'occuper de;turn on=allumer;turn off=éteindre;find out=découvrir;set up=installer;pick up=ramasser;put off=reporter|Don't give up.=N'abandonne pas.;Turn off the light.=Éteins la lumière.;I look after my little brother.=Je m'occupe de mon petit frère.;We put off the trip.=Nous avons reporté le voyage.",
+"Raconter une histoire|Connecteurs : first, then, after that, finally.|first=d'abord;then=ensuite;after that=après cela;finally=finalement;suddenly=soudain;while=pendant que;because=parce que;so=donc|First, I took a shower.=D'abord, j'ai pris une douche.;Then I went to work.=Ensuite, je suis allé au travail.;Suddenly, it started to rain.=Soudain, il a commencé à pleuvoir.;Finally, we arrived home.=Finalement, nous sommes arrivés à la maison."
+],
+B1:[
+"Le present perfect|Have + participe passé pour une expérience ou une action qui dure jusqu'à maintenant.|experience=expérience;achieve=accomplir;improve=améliorer;opportunity=opportunité;career=carrière;goal=objectif;progress=progrès;challenge=défi|I have lived here for five years.=J'habite ici depuis cinq ans.;She has improved her English a lot.=Elle a beaucoup amélioré son anglais.;Have you achieved your goals?=As-tu atteint tes objectifs ?;It has been a real challenge.=Ça a été un vrai défi.",
+"Le conditionnel de type 1|If + présent, puis will : if it rains, I will stay.|if=si;unless=à moins que;condition=condition;likely=probable;risk=risque;result=résultat;avoid=éviter;hurry=se dépêcher|If it rains, I will stay home.=S'il pleut, je resterai à la maison.;Unless you hurry, you will miss the bus.=Si tu ne te dépêches pas, tu rateras le bus.;If you study, you will pass.=Si tu étudies, tu réussiras.;We should avoid the risk.=Nous devrions éviter le risque.",
+"Donner son avis|In my opinion, I think that, I disagree.|opinion=opinion;disagree=ne pas être d'accord;argument=argument;however=cependant;although=bien que;convince=convaincre;point of view=point de vue;completely=complètement|In my opinion, this is a good idea.=À mon avis, c'est une bonne idée.;I completely disagree with you.=Je ne suis pas du tout d'accord avec toi.;However, there is a problem.=Cependant, il y a un problème.;You have convinced me.=Tu m'as convaincu.",
+"L'entretien d'embauche|Skills = compétences, strength = point fort.|skills=compétences;strength=point fort;weakness=point faible;apply=postuler;candidate=candidat;hire=embaucher;resume=CV;position=poste|I am applying for this position.=Je postule pour ce poste.;What are your strengths?=Quels sont vos points forts ?;They hired three candidates.=Ils ont embauché trois candidats.;Please send me your resume.=Veuillez m'envoyer votre CV."
+],
+B2:[
+"Conditionnels de type 2 et 3|If + prétérit puis would. If + had + participe puis would have.|wish=souhaiter;regret=regretter;imagine=imaginer;afford=avoir les moyens de;otherwise=sinon;whether=si (alternative);suppose=supposer;instead=à la place|If I had more time, I would learn Spanish.=Si j'avais plus de temps, j'apprendrais l'espagnol.;If I had known, I would have come.=Si j'avais su, je serais venu.;I wish I could afford a car.=J'aimerais pouvoir m'offrir une voiture.;Otherwise, we will be late.=Sinon, nous serons en retard.",
+"La voix passive|Be + participe passé : the bridge was built in 2010.|built=construit;made=fabriqué;founded=fondé;elected=élu;released=sorti (publié);arrested=arrêté;caused=causé;awarded=décerné|The school was founded in 1990.=L'école a été fondée en 1990.;The film was released last year.=Le film est sorti l'année dernière.;He was elected president.=Il a été élu président.;The accident was caused by the rain.=L'accident a été causé par la pluie.",
+"L'anglais des affaires|Revenue = chiffre d'affaires, profit = bénéfice.|revenue=chiffre d'affaires;profit=bénéfice;investment=investissement;growth=croissance;shareholder=actionnaire;negotiate=négocier;contract=contrat;forecast=prévision|Our revenue increased by ten percent.=Notre chiffre d'affaires a augmenté de dix pour cent.;We need to negotiate the contract.=Nous devons négocier le contrat.;The forecast is positive.=La prévision est positive.;Profit is not everything.=Le bénéfice n'est pas tout."
+],
+C1:[
+"Expressions idiomatiques|Une expression idiomatique ne se traduit jamais mot à mot.|break the ice=briser la glace;a piece of cake=un jeu d'enfant;hit the books=se mettre à réviser;on the fence=indécis;cost an arm and a leg=coûter les yeux de la tête;under the weather=patraque;once in a blue moon=très rarement;call it a day=s'arrêter là|This exam was a piece of cake.=Cet examen était un jeu d'enfant.;I need to hit the books tonight.=Je dois me mettre à réviser ce soir.;That car costs an arm and a leg.=Cette voiture coûte les yeux de la tête.;Let's call it a day.=Arrêtons-nous là pour aujourd'hui.",
+"Nuances de sens|Des mots proches n'ont pas le même poids : annoyed est plus faible que furious.|annoyed=agacé;furious=furieux;reluctant=réticent;eager=impatient (enthousiaste);subtle=subtil;blunt=franc (direct);thorough=minutieux;overwhelmed=débordé|She was reluctant to accept the offer.=Elle était réticente à accepter l'offre.;I am eager to start the project.=J'ai hâte de commencer le projet.;He gave a blunt answer.=Il a donné une réponse franche.;I feel overwhelmed by work.=Je me sens débordé par le travail.",
+"L'anglais formel|À l'écrit formel, pas de contractions ; on préfère furthermore, therefore.|furthermore=de plus;therefore=par conséquent;regarding=concernant;sincerely=cordialement;enquire=se renseigner;request=demande;attached=ci-joint;acknowledge=accuser réception|Please find the document attached.=Veuillez trouver le document ci-joint.;I am writing regarding your request.=Je vous écris concernant votre demande.;Therefore, the meeting is postponed.=Par conséquent, la réunion est reportée.;We acknowledge receipt of your letter.=Nous accusons réception de votre lettre."
+],
+C2:[
+"Expressions avancées|Le registre soutenu utilise des tournures rares mais précises.|by and large=dans l'ensemble;to no avail=en vain;in hindsight=avec du recul;a moot point=une question discutable;the bottom line=l'essentiel;bear in mind=garder à l'esprit;at odds=en désaccord;make do=se débrouiller|In hindsight, it was a mistake.=Avec du recul, c'était une erreur.;We tried to call him, to no avail.=Nous avons essayé de l'appeler, en vain.;By and large, the results are good.=Dans l'ensemble, les résultats sont bons.;Bear in mind that time is limited.=Garde à l'esprit que le temps est limité.",
+"Argumenter avec précision|Concession et nuance : admittedly, notwithstanding, albeit.|admittedly=certes;notwithstanding=nonobstant;albeit=quoique;whereas=tandis que;hence=d'où;thereby=de ce fait;arguably=sans doute;inevitably=inévitablement|The plan worked, albeit slowly.=Le plan a fonctionné, quoique lentement.;Admittedly, the cost is high.=Certes, le coût est élevé.;Prices rose, hence the protests.=Les prix ont augmenté, d'où les manifestations.;It is arguably the best solution.=C'est sans doute la meilleure solution."
+]};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const nrm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const LV=['A1','A2','B1','B2','C1','C2'];
+const LVN={A1:'Débutant',A2:'Élémentaire',B1:'Intermédiaire',B2:'Intermédiaire avancé',C1:'Avancé',C2:'Maîtrise'};
+const PLAN={A1:30,A2:30,B1:30,B2:30,C1:25,C2:20};
+const U={},BY={};
+LV.forEach(l=>{U[l]=RAW[l].map((s,i)=>{const [t,tip,w,se]=s.split('|');const u={id:l+'-'+(i+1),lv:l,n:i+1,t,tip,W:w.split(';').map(p=>p.split('=')),S:se.split(';').map(p=>p.split('='))};BY[u.id]=u;return u})});
+
+const IC={map:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',cards:'<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3"/>',chart:'<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',vol:'<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4 3 7 7 7Z"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.1-.6-2.6-1.6M12 6v2M12 16v2"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',check:'<path d="m5 12 5 5L20 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',plus:'<path d="M12 5v14M5 12h14"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+
+const KEY='grandline.v1';
+const D0={open:0,placed:false,done:{},xp:0,xpDay:{},streak:0,last:-9,freeze:0,berry:0,goal:20,rate:.9,auto:true,cards:[],mist:[],badges:{},st:{les:0,perf:0,rev:0,ex:0}};
+let S;try{S=Object.assign(JSON.parse(JSON.stringify(D0)),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=JSON.parse(JSON.stringify(D0))}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const curStreak=()=>{const g=today()-S.last;return g<=1?S.streak:(g==2&&S.freeze>0?S.streak:0)};
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
+
+let voice=null;const pickV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+const say=(t,slow)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=slow?.55:S.rate;speechSynthesis.speak(u)}catch(e){}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+function addXP(n){const t=today();S.xp+=n;S.xpDay[t]=(S.xpDay[t]||0)+n;if(S.last!==t){const g=t-S.last;if(g===1)S.streak++;else if(g===2&&S.freeze>0){S.freeze--;S.streak++}else S.streak=1;S.last=t}}
+const lvlW=l=>U[l].flatMap(u=>u.W);
+const opts=(a,pool,f)=>{const o=[a];for(const x of shuf(pool).map(f)){if(o.length>=4)break;if(!o.includes(x))o.push(x)}return shuf(o)};
+function mkEx(t,u,k,i,o){const it=k=='w'?u.W[i]:u.S[i];let e;
+ if(t=='mc')e=o?{t,p:it[1],a:it[0],o:opts(it[0],lvlW(u.lv),x=>x[0]),h:'Traduisez en anglais'}:{t,p:it[0],a:it[1],o:opts(it[1],lvlW(u.lv),x=>x[1]),en:1,h:'Que signifie ce mot ?'};
+ else if(t=='lp')e={t,a:it[0],o:opts(it[0],lvlW(u.lv),x=>x[0]),h:'Écoutez et choisissez le bon mot'};
+ else if(t=='te')e={t,p:it[1],a:it[0],h:'Écrivez ce mot en anglais'};
+ else if(t=='bd'){const tk=it[0].split(' ');const ot=shuf(u.S.filter(x=>x!==it).flatMap(x=>x[0].split(' '))).filter(x=>!tk.includes(x)).slice(0,3);e={t,p:it[1],a:it[0],tl:shuf(tk.concat(ot)),h:'Traduisez cette phrase'}}
+ else if(t=='lt')e={t,a:it[0],h:'Écrivez ce que vous entendez'};
+ else e={t:'sp',a:it[0],tr:it[1],h:'Lisez cette phrase à voix haute'};
+ e.r={u:u.id,k,i};return e}
+const pr=ws=>({t:'pr',ws,h:'Associez les paires'});
+function mk(u,li){const q=[],r8=shuf([0,1,2,3,4,5,6,7]),r4=shuf([0,1,2,3]);
+ if(li<2){const ix=[0,1,2,3].map(x=>x+li*4);ix.forEach(i=>{const e=mkEx('mc',u,'w',i,0);e.nw=1;q.push(e)});shuf(ix).slice(0,2).forEach(i=>q.push(mkEx('lp',u,'w',i)));q.push(pr(ix.map(i=>u.W[i])));const j=shuf(ix);q.push(mkEx('mc',u,'w',j[0],1),mkEx('te',u,'w',j[1]))}
+ else if(li<4){const ix=li==2?[0,1]:[2,3];ix.forEach(i=>q.push(mkEx('bd',u,'s',i)));q.push(mkEx('lt',u,'s',ix[0]));r8.slice(0,3).forEach(i=>q.push(mkEx('mc',u,'w',i,i%2)));q.push(mkEx('sp',u,'s',ix[1]))}
+ else if(li==4){q.push(pr(r8.slice(0,4).map(i=>u.W[i])));r8.slice(4,7).forEach(i=>q.push(mkEx('lp',u,'w',i)));r8.slice(0,3).forEach(i=>q.push(mkEx('mc',u,'w',i,1)));q.push(mkEx('bd',u,'s',r4[0]),mkEx('lt',u,'s',r4[1]))}
+ else{q.push(mkEx('bd',u,'s',r4[0]),mkEx('bd',u,'s',r4[1]),mkEx('lt',u,'s',r4[2]),mkEx('te',u,'w',r8[0]),mkEx('te',u,'w',r8[1]),mkEx('mc',u,'w',r8[2],1),pr(r8.slice(3,7).map(i=>u.W[i])),mkEx('sp',u,'s',r4[3]));return shuf(q)}
+ return q}
+function mkTest(l,n){const q=[];for(let k=0;k<n;k++){const u=R(U[l]);const e=k%3==1?mkEx('bd',u,'s',Math.floor(Math.random()*4)):mkEx('mc',u,'w',Math.floor(Math.random()*8),k%3==2?1:0);e.lv=l;q.push(e)}return q}
+
+/* ---------- Leçon ---------- */
+let L=null;
+function start(q,mode,meta){L={q:q.slice(),n:q.length,i:0,ok:0,err:0,mode,meta,res:[]};$('#lz').hidden=false;document.body.style.overflow='hidden';show()}
+function close(){$('#lz').hidden=true;document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}L=null;render()}
+function show(){const e=L.q[L.i];if(!e)return finish();L.cur={e,sel:null,ans:[],pl:null,pm:0};
+ $('#lzbar i').style.width=Math.min(100,L.ok/L.n*100)+'%';
+ let h=`<p class="hint">${e.nw?'<span class="tag">Nouveau mot</span>':''}${esc(e.h)}</p>`;
+ const ob=o=>`<div class="opts">${o.map((x,i)=>`<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+ if(e.t=='mc')h+=`<div class="prompt">${e.en?`<button class="aud" data-say="${esc(e.p)}" aria-label="Écouter">${ic('vol')}</button>`:''}<span>${esc(e.p)}</span></div>${ob(e.o)}`;
+ else if(e.t=='lp')h+=`<div class="prompt big"><button class="aud xl" data-say="${esc(e.a)}" aria-label="Écouter">${ic('vol')}</button></div>${ob(e.o)}`;
+ else if(e.t=='te')h+=`<div class="prompt"><span>${esc(e.p)}</span></div><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Votre réponse en anglais">`;
+ else if(e.t=='bd')h+=`<div class="prompt"><span>${esc(e.p)}</span></div><div class="ans" id="ans"></div><div class="bank" id="bank">${e.tl.map((x,i)=>`<button class="tile" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
+ else if(e.t=='lt')h+=`<div class="prompt big"><button class="aud xl" data-say="${esc(e.a)}" aria-label="Écouter">${ic('vol')}</button><button class="aud" data-say="${esc(e.a)}" data-slow="1">Lentement</button></div><textarea id="inp" rows="3" autocapitalize="off" spellcheck="false" placeholder="Écrivez en anglais"></textarea>`;
+ else if(e.t=='sp')h+=`<div class="prompt"><button class="aud" data-say="${esc(e.a)}" aria-label="Écouter">${ic('vol')}</button><span>${esc(e.a)}</span></div><p class="sub">${esc(e.tr)}</p><button class="mic" id="mic">${ic('mic')}<span>Appuyez, puis parlez</span></button><p class="sub" id="heard"></p>`;
+ else{const a=shuf(e.ws.map((w,i)=>[w[0],i])),b=shuf(e.ws.map((w,i)=>[w[1],i]));h+=`<div class="pairs"><div>${a.map(x=>`<button class="pb" data-s="l" data-i="${x[1]}">${esc(x[0])}</button>`).join('')}</div><div>${b.map(x=>`<button class="pb" data-s="r" data-i="${x[1]}">${esc(x[0])}</button>`).join('')}</div></div>`}
+ const b=$('#lzb');b.innerHTML=h;b.classList.remove('lockd');b.scrollTop=0;
+ $('#fb').className='fb';$('#fb').innerHTML=`<div class="in">${e.t=='sp'?'<button class="btn ghost" id="skip">Je ne peux pas parler</button>':''}${e.t=='pr'||e.t=='sp'?'':'<button class="btn" id="chk" disabled>Vérifier</button>'}</div>`;
+ const inp=$('#inp');if(inp){inp.addEventListener('input',()=>{$('#chk').disabled=!inp.value.trim()});inp.addEventListener('keydown',ev=>{if(ev.key=='Enter'&&!ev.shiftKey&&inp.value.trim()){ev.preventDefault();check()}})}
+ if(S.auto){if(e.t=='lp'||e.t=='lt')say(e.a);else if(e.t=='mc'&&e.en)say(e.p)}}
+function renderBd(){const c=L.cur,e=c.e;$('#ans').innerHTML=c.ans.map((i,j)=>`<button class="tile" data-j="${j}">${esc(e.tl[i])}</button>`).join('');document.querySelectorAll('#bank .tile').forEach(t=>t.classList.toggle('u',c.ans.includes(+t.dataset.i)));$('#chk').disabled=!c.ans.length}
+function check(){const c=L.cur,e=c.e;let g;if(e.t=='mc'||e.t=='lp')g=c.sel;else if(e.t=='bd')g=c.ans.map(i=>e.tl[i]).join(' ');else g=($('#inp')||{}).value||'';verdict(nrm(g)===nrm(e.a))}
+const addMist=r=>{if(r&&!S.mist.some(m=>m.u==r.u&&m.k==r.k&&m.i==r.i)){S.mist.push(r);if(S.mist.length>80)S.mist.shift()}};
+const rmMist=r=>{if(r)S.mist=S.mist.filter(m=>!(m.u==r.u&&m.k==r.k&&m.i==r.i))};
+function verdict(ok){const e=L.cur.e;L.res.push({lv:e.lv,ok});
+ if(ok){L.ok++;if(L.mode=='mist')rmMist(e.r)}else{L.err++;addMist(e.r);if((L.mode=='lesson'||L.mode=='mist')&&!e.rq)L.q.push(Object.assign({},e,{rq:1,nw:0}));else L.ok++}
+ if(ok&&(e.t=='bd'||e.t=='te'))say(e.a);
+ $('#lzbar i').style.width=Math.min(100,L.ok/L.n*100)+'%';$('#lzb').classList.add('lockd');
+ $('#fb').className='fb '+(ok?'good':'bad');
+ $('#fb').innerHTML=`<div class="in"><div class="fbt">${ic(ok?'check':'x')}<div><b>${ok?R(['Bien joué','Parfait','Exact','Très bien','Bonne réponse']):'Pas tout à fait'}</b>${!ok&&e.a?`<p>Bonne réponse : ${esc(e.a)}</p>`:''}</div></div><button class="btn" id="cont">Continuer</button></div>`;$('#cont').focus()}
+const sim=(a,b)=>{const A=nrm(a).split(' '),B=nrm(b).split(' ');return B.filter(w=>A.includes(w)).length/B.length};
+function listen(){const h=$('#heard');if(!SR){h.textContent="La reconnaissance vocale n'est pas disponible ici. Elle fonctionnera sur la version GitHub. Appuyez sur « Je ne peux pas parler »."; return}
+ try{const r=new SR(),m=$('#mic'),e=L.cur.e;r.lang='en-US';r.maxAlternatives=3;m.classList.add('on');h.textContent='Je vous écoute...';
+  r.onresult=ev=>{const al=[...ev.results[0]].map(x=>x.transcript);h.textContent='Entendu : '+al[0];verdict(Math.max(...al.map(t=>sim(t,e.a)))>=.7)};
+  r.onerror=ev=>{h.textContent=/not-allowed/.test(ev.error)?'Le micro est bloqué ici. Il fonctionnera sur la version GitHub.':"Je n'ai rien entendu, réessayez."};
+  r.onend=()=>m.classList.remove('on');r.start()}catch(err){h.textContent="Le micro n'est pas accessible ici."}}
+function finish(){const m=L.mode,M=L.meta;let html='',xp=0,br=0;const acc=Math.round(100*L.res.filter(r=>r.ok).length/Math.max(1,L.res.length));
+ if(m=='lesson'){const perf=L.err==0;xp=10+(perf?5:0);br=5+(perf?5:0);S.st.les++;if(perf)S.st.perf++;
+  if((S.done[M.u.id]||0)==M.li)S.done[M.u.id]=M.li+1;
+  const k=M.li<2?'w':M.li<4?'s':'';if(k){const ix=k=='w'?[0,1,2,3].map(x=>x+M.li*4):M.li==2?[0,1]:[2,3];ix.forEach(i=>{const it=k=='w'?M.u.W[i]:M.u.S[i];const id=M.u.id+k+i;if(!S.cards.some(c=>c.id==id))S.cards.push({id,f:it[0],b:it[1],d:'l',due:today(),ivl:0,ef:2.5,n:0})})}
+  const li=LV.indexOf(M.u.lv);if(li==S.open&&M.u.n==U[M.u.lv].length&&S.done[M.u.id]>=6&&U[LV[li+1]])S.open=li+1;
+  html=`<h2>${perf?'Leçon parfaite':'Leçon terminée'}</h2><p class="mut">${esc(M.u.lv+' · Unité '+M.u.n+' · '+M.u.t)}</p>`}
+ else if(m=='mist'){xp=Math.max(5,L.res.filter(r=>r.ok).length);br=3;S.st.les++;html='<h2>Révision terminée</h2><p class="mut">Les erreurs corrigées sortent de votre liste.</p>'}
+ else if(m=='exam'){const pass=L.err<=2;html=`<h2>${pass?'Examen réussi':'Examen non réussi'}</h2><p class="mut">${pass?`Le niveau ${M.to} est ouvert.`:'Il faut 2 erreurs au maximum. Révisez et réessayez.'}</p>`;if(pass){S.open=Math.max(S.open,LV.indexOf(M.to));S.st.ex++;xp=20;br=20}else xp=5}
+ else if(m=='place'){let o=0;for(const l of LV){const r=L.res.filter(x=>x.lv==l);if(r.filter(x=>x.ok).length>=2)o++;else break}o=Math.min(o,5);S.open=o;S.placed=true;xp=10;html=`<h2>Votre point de départ : ${LV[o]}</h2><p class="mut">${LVN[LV[o]]}. Les niveaux précédents restent ouverts pour réviser.</p>`}
+ addXP(xp);S.berry+=br;const nb=badges();save();
+ $('#lzbar i').style.width='100%';$('#lzb').classList.remove('lockd');
+ $('#lzb').innerHTML=`<div class="res">${ic('trophy')}${html}<div class="tiles"><div class="tl"><b>+${xp}</b><span>XP</span></div><div class="tl"><b>${acc}%</b><span>Précision</span></div><div class="tl"><b>+${br}</b><span>Berrys</span></div></div>${nb.map(b=>`<p class="tag">Nouveau badge : ${esc(b)}</p>`).join('')}</div>`;
+ $('#fb').className='fb';$('#fb').innerHTML='<div class="in"><button class="btn" id="end">Continuer</button></div>'}
+
+/* ---------- Cartes (répétition espacée) ---------- */
+const dueCards=()=>S.cards.filter(c=>c.due<=today());
+function grade(c,q){if(q<3){c.n=0;c.ivl=0}else{c.n++;c.ivl=c.n==1?1:c.n==2?3:Math.round(c.ivl*c.ef);if(q==5)c.ivl=Math.round(c.ivl*1.3)+1;c.ef=Math.max(1.3,c.ef+.1-(5-q)*(.08+(5-q)*.02))}c.due=today()+c.ivl}
+const prev=(c,q)=>{const x=Object.assign({},c);grade(x,q);return x.ivl?x.ivl+' j':'maint.'};
+function startSRS(){const q=shuf(dueCards()).slice(0,60);if(!q.length)return toast('Aucune carte à réviser aujourd\'hui.');L={q,n:q.length,i:0,ok:0,err:0,mode:'srs',res:[]};$('#lz').hidden=false;document.body.style.overflow='hidden';showCard(false)}
+function showCard(back){const c=L.q[L.i];if(!c){const xp=Math.min(30,L.ok);addXP(xp);badges();save();$('#lzb').innerHTML=`<div class="res">${ic('trophy')}<h2>Révision terminée</h2><div class="tiles"><div class="tl"><b>${L.ok}</b><span>Cartes revues</span></div><div class="tl"><b>+${xp}</b><span>XP</span></div></div></div>`;$('#fb').innerHTML='<div class="in"><button class="btn" id="end">Continuer</button></div>';return}
+ $('#lzbar i').style.width=(L.ok/L.n*100)+'%';
+ $('#lzb').innerHTML=`<p class="hint">${L.n-L.ok} carte(s) restante(s)</p><div class="card fc"><div><button class="aud" data-say="${esc(c.f)}" aria-label="Écouter">${ic('vol')}</button></div><div>${esc(c.f)}</div>${back?`<div class="bk">${esc(c.b)}</div>`:''}</div>`;
+ $('#fb').className='fb';$('#fb').innerHTML=back?`<div class="gr"><button data-q="0" style="background:var(--ko)">À revoir<small>${prev(c,0)}</small></button><button data-q="3" style="background:#d9822b">Difficile<small>${prev(c,3)}</small></button><button data-q="4" style="background:var(--sea)">Bien<small>${prev(c,4)}</small></button><button data-q="5" style="background:var(--ok)">Facile<small>${prev(c,5)}</small></button></div>`:'<div class="in"><button class="btn" id="flip">Afficher la réponse</button></div>';
+ if(!back&&S.auto)say(c.f)}
+
+/* ---------- Badges ---------- */
+const BG=[['Premier pas','Terminer une leçon',()=>S.st.les>=1],['Matelot','Terminer 10 leçons',()=>S.st.les>=10],['Navigateur','Terminer 50 leçons',()=>S.st.les>=50],['Capitaine','Terminer 200 leçons',()=>S.st.les>=200],['Cap tenu','Série de 3 jours',()=>S.streak>=3],['Une semaine en mer','Série de 7 jours',()=>S.streak>=7],['Vent constant','Série de 30 jours',()=>S.streak>=30],['Sans faute','10 leçons parfaites',()=>S.st.perf>=10],["Mémoire d'acier",'100 cartes révisées',()=>S.st.rev>=100],['Saut de niveau','Réussir un examen de passage',()=>S.st.ex>=1],['Première île','Terminer une unité',()=>Object.values(S.done).some(v=>v>=6)],['Archipel','Terminer 10 unités',()=>Object.values(S.done).filter(v=>v>=6).length>=10]];
+function badges(){const n=[];BG.forEach(b=>{if(!S.badges[b[0]]&&b[2]()){S.badges[b[0]]=today();n.push(b[0])}});return n}
+
+/* ---------- Vues ---------- */
+let tab='path',scrolled=false;
+const NAV=[['path','map','Parcours'],['cards','cards','Cartes'],['prog','chart','Progrès'],['set','gear','Réglages']];
+function top(){const t=today();$('#tS').innerHTML=ic('flame')+curStreak();$('#tX').innerHTML=ic('star')+(S.xpDay[t]||0)+'/'+S.goal;$('#tB').innerHTML=ic('coin')+S.berry;$('#nav').innerHTML=NAV.map(n=>`<button data-tab="${n[0]}" class="${tab==n[0]?'a':''}">${ic(n[1])}${n[2]}</button>`).join('')}
+function uState(u){const k=LV.indexOf(u.lv),d=S.done[u.id]||0;if(k>S.open)return{open:false,d};if(k<S.open)return{open:true,d,free:1};const p=U[u.lv][u.n-2];return{open:u.n==1||(S.done[p.id]||0)>=6,d}}
+function vPath(){let h='';
+ if(!S.placed)h+=`<div class="card hero"><h2>Où commencer votre traversée ?</h2><p class="mut" style="margin:0">Faites le test de niveau pour démarrer directement au bon endroit, de A1 à C2. Vous pourrez toujours revenir en arrière.</p><div class="row"><button class="btn sun" id="place">${ic('compass'in IC?'compass':'map')}Faire le test de niveau</button><button class="btn ghost" id="beg">Commencer au A1</button></div></div>`;
+ if(S.mist.length)h+=`<div class="card ex" style="margin-top:0"><div><b>Révision des erreurs</b><div class="small mut">${S.mist.length} élément(s) à retravailler</div></div><button class="btn" id="mist">${ic('redo')}Réviser</button></div>`;
+ const dc=dueCards().length;if(dc)h+=`<div class="card ex" style="margin-top:0"><div><b>Cartes à réviser</b><div class="small mut">${dc} carte(s) prête(s) aujourd'hui</div></div><button class="btn" id="srs2">${ic('cards')}Réviser</button></div>`;
+ LV.forEach((l,k)=>{const us=U[l],lk=k>S.open,dn=us.filter(u=>(S.done[u.id]||0)>=6).length;
+  h+=`<details class="lvl ${lk?'lk':''}" ${k==S.open?'open':''}><summary>${lk?ic('lock'):ic('flag')}<b>${l}</b><span>${LVN[l]} · ${us.length} unité(s) sur ${PLAN[l]} prévues</span><span class="pc">${dn}/${us.length}</span></summary>`;
+  if(k==S.open+1&&U[LV[S.open]])h+=`<div class="card ex"><div><b>Sauter au niveau ${l}</b><div class="small mut">Examen de 12 questions sur le niveau ${LV[S.open]}, 2 erreurs maximum.</div></div><button class="btn sun" data-exam="${l}">${ic('trophy')}Passer l'examen</button></div>`;
+  h+='<div class="units">';
+  us.forEach(u=>{const s=uState(u),cur=s.open&&s.d<6;h+=`<div class="unit ${s.d>=6?'ok':cur?'on':''}" ${cur&&!s.free?'id="cur"':''}><div class="n">Unité ${u.n}</div><h3>${esc(u.t)}</h3><details><summary>${ic('info')}Astuce</summary><p>${esc(u.tip)}</p></details><div class="ls">${[0,1,2,3,4,5].map(i=>{const st=i<s.d?'d':(s.open&&i==s.d?'c':'');const can=s.open&&(i<=s.d||s.free);return `<button class="lb ${st} ${i==5?'last':''}" data-u="${u.id}" data-l="${i}" ${can?'':'disabled'} aria-label="Leçon ${i+1}">${i<s.d?ic('check'):!s.open?ic('lock'):i==5?ic('trophy'):i+1}</button>`}).join('')}</div></div>`});
+  if(us.length<PLAN[l])h+=`<p class="small mut">Les unités ${us.length+1} à ${PLAN[l]} de ce niveau arrivent dans les prochaines mises à jour.</p>`;
+  h+='</div></details>'});
+ return h}
+function vCards(){const pc=S.cards.filter(c=>c.d=='p'),lc=S.cards.filter(c=>c.d=='l'),dc=dueCards().length;
+ return `<div class="card hero"><h2>${dc} carte(s) à réviser</h2><p class="mut" style="margin:0">Les mots et phrases de chaque leçon s'ajoutent ici automatiquement. La répétition espacée vous les remontre juste avant que vous les oubliiez.</p><div class="row"><button class="btn sun" id="srs" ${dc?'':'disabled'}>${ic('cards')}Réviser maintenant</button></div></div>
+ <div class="tiles" style="margin-bottom:14px"><div class="tl"><b>${lc.length}</b><span>Cartes des leçons</span></div><div class="tl"><b>${pc.length}</b><span>Mes cartes</span></div><div class="tl"><b>${S.cards.filter(c=>c.ivl>=21).length}</b><span>Mots maîtrisés</span></div></div>
+ <div class="card"><h3 style="margin-bottom:12px">Ajouter une carte</h3><label class="f">Recto (anglais)<input class="fld" id="cf"></label><label class="f">Verso (traduction ou définition)<input class="fld" id="cb"></label><button class="btn" id="cadd">${ic('plus')}Ajouter</button></div>
+ <div class="card"><h3 style="margin-bottom:6px">Importer une liste</h3><p class="small mut">Une carte par ligne, sous la forme : recto ; verso. Une liste exportée d'Anki en texte fonctionne aussi (séparée par tabulation).</p><textarea class="fld" id="cimp" placeholder="to achieve ; accomplir"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="cimpb">Importer</button></div></div>
+ <div class="card"><h3 style="margin-bottom:10px">Mes cartes</h3>${pc.length?`<div class="list">${pc.slice().reverse().map(c=>`<div class="li"><span><b>${esc(c.f)}</b> · ${esc(c.b)}</span><button class="btn ghost" data-del="${esc(c.id)}" aria-label="Supprimer">${ic('x')}</button></div>`).join('')}</div>`:'<p class="mut small">Aucune carte personnelle pour le moment.</p>'}</div>`}
+function vProg(){const t=today(),days=[...Array(7)].map((_,i)=>t-6+i),mx=Math.max(S.goal,...days.map(d=>S.xpDay[d]||0)),wd=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+ const ud=Object.values(S.done).filter(v=>v>=6).length;
+ return `<div class="tiles" style="margin-bottom:14px"><div class="tl"><b>${curStreak()}</b><span>Jours de série</span></div><div class="tl"><b>${S.xp}</b><span>XP au total</span></div><div class="tl"><b>${S.st.les}</b><span>Leçons terminées</span></div><div class="tl"><b>${ud}</b><span>Unités terminées</span></div><div class="tl"><b>${S.cards.length}</b><span>Mots et phrases appris</span></div><div class="tl"><b>${LV[S.open]}</b><span>Niveau actuel</span></div></div>
+ <div class="card"><h3>Cette semaine</h3><p class="small mut">Objectif quotidien : ${S.goal} XP</p><div class="bars">${days.map(d=>{const v=S.xpDay[d]||0;const dt=new Date(d*864e5);return `<div><span>${v}</span><i style="height:${Math.max(2,v/mx*100)}%;${v>=S.goal?'':'opacity:.5'}"></i><span>${wd[dt.getUTCDay()]}</span></div>`}).join('')}</div></div>
+ <div class="card"><h3 style="margin-bottom:12px">Badges</h3><div class="bg">${BG.map(b=>`<div class="bdg ${S.badges[b[0]]?'':'no'}">${ic('trophy')}<div><b>${esc(b[0])}</b><span>${esc(b[1])}</span></div></div>`).join('')}</div></div>`}
+function vSet(){return `<div class="card"><h3 style="margin-bottom:12px">Apprentissage</h3><label class="f">Objectif quotidien<select class="fld" id="goal">${[10,20,30,50].map(g=>`<option value="${g}" ${S.goal==g?'selected':''}>${g} XP par jour</option>`).join('')}</select></label><label class="f">Vitesse de la voix<input type="range" id="rate" min=".6" max="1.2" step=".05" value="${S.rate}"></label><label class="row" style="font-weight:600"><input type="checkbox" id="auto" ${S.auto?'checked':''} style="width:22px;height:22px"> Lecture audio automatique</label><div class="row" style="margin-top:12px"><button class="btn ghost" id="tvoice">${ic('vol')}Tester la voix</button><button class="btn ghost" id="replace">${ic('map')}Refaire le test de niveau</button></div></div>
+ <div class="card"><h3>Boutique</h3><p class="small mut">Vous avez ${S.berry} Berrys. Un gel de série protège votre série si vous manquez un jour (2 au maximum).</p><div class="ex"><span><b>Gel de série</b> · possédés : ${S.freeze}/2</span><button class="btn sun" id="buyf" ${S.berry>=50&&S.freeze<2?'':'disabled'}>${ic('coin')}50 Berrys</button></div></div>
+ <div class="card"><h3>Sauvegarde</h3><p class="small mut">Votre progression est gardée dans ce navigateur. Copiez une sauvegarde de temps en temps et collez-la ici pour la restaurer, ou pour passer sur un autre appareil.</p><div class="row"><button class="btn" id="bcopy">Copier ma sauvegarde</button></div><textarea class="fld" id="bimp" style="margin-top:10px" placeholder="Collez une sauvegarde ici"></textarea><div class="row" style="margin-top:10px"><button class="btn ghost" id="bload">Restaurer</button><button class="btn ghost" id="reset" style="color:var(--ko)">Tout réinitialiser</button></div></div>
+ <div class="card gd"><h3>Comment faire</h3>
+ <details><summary>Le parcours</summary><p>Chaque niveau (A1 à C2) contient des unités de 6 leçons. Les leçons 1 et 2 présentent les mots, les leçons 3 et 4 les phrases, la leçon 5 mélange tout, et la leçon 6 (le trophée) est la révision de l'unité. Une unité terminée ouvre la suivante.</p></details>
+ <details><summary>Test de niveau et examens</summary><p>Le test de niveau vous place directement au bon niveau. Les niveaux en dessous restent ouverts librement. Pour sauter un niveau, passez son examen : 12 questions, 2 erreurs au maximum.</p></details>
+ <details><summary>Les exercices</summary><p>Choix multiple, écoute, mots à remettre dans l'ordre, paires à associer, phrases à écrire sous la dictée et lecture à voix haute. Une réponse ratée revient à la fin de la leçon et s'ajoute à « Révision des erreurs ».</p></details>
+ <details><summary>Les cartes</summary><p>Les mots de chaque leçon deviennent des cartes. Notez chaque carte : « À revoir » la remontre tout de suite, « Facile » l'espace le plus. Vous pouvez ajouter vos propres cartes ou importer une liste.</p></details>
+ <details><summary>XP, série et Berrys</summary><p>Chaque leçon rapporte des XP et des Berrys, avec un bonus pour une leçon sans faute. Atteignez votre objectif quotidien pour garder votre série. Les Berrys achètent des gels de série.</p></details>
+ <details><summary>Parler à voix haute</summary><p>L'exercice de prononciation utilise le micro. Si le micro n'est pas disponible, appuyez sur « Je ne peux pas parler » pour continuer sans pénalité.</p></details></div>
+ <footer>Grand Line · Sunny English · Thousand Labs<br><a href="https://thousandlabs.github.io/grand-line/">Site officiel</a> · <a href="https://github.com/ThousandLabs/grand-line">Dépôt GitHub</a></footer>`}
+function render(){top();$('#v').innerHTML=tab=='path'?vPath():tab=='cards'?vCards():tab=='prog'?vProg():vSet();if(tab=='path'&&!scrolled){const c=$('#cur');if(c){c.scrollIntoView({block:'center'});scrolled=true}}}
+
+/* ---------- Événements ---------- */
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-tab]');if(!t)return;const id=t.id,d=t.dataset;
+ if(d.tab){tab=d.tab;scrolled=tab!='path'?scrolled:false;render();scrollTo(0,0);return}
+ if(d.say){say(d.say,d.slow);return}
+ if(id=='lzx'||id=='end')return close();
+ if(L&&L.cur&&!$('#lzb').classList.contains('lockd')){const c=L.cur;
+  if(t.classList.contains('opt')){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('s'));t.classList.add('s');c.sel=d.v;$('#chk').disabled=false;if(c.e.t=='lp')say(d.v);return}
+  if(t.classList.contains('tile')){if(d.i!==undefined){if(!c.ans.includes(+d.i)){c.ans.push(+d.i);say(c.e.tl[+d.i])}}else c.ans.splice(+d.j,1);renderBd();return}
+  if(t.classList.contains('pb')){if(d.s=='l'){document.querySelectorAll('.pb[data-s=l]').forEach(o=>o.classList.remove('s'));t.classList.add('s');c.pl=t;say(t.textContent)}else if(c.pl){if(c.pl.dataset.i==d.i){c.pl.classList.add('dn');t.classList.add('dn');c.pl=null;c.pm++;if(c.pm==c.e.ws.length)verdict(true)}else{t.classList.add('no');setTimeout(()=>t.classList.remove('no'),500)}}return}
+  if(id=='mic')return listen();
+  if(id=='skip'){L.ok++;L.i++;return show()}}
+ if(id=='chk')return check();
+ if(id=='cont'){L.i++;save();return show()}
+ if(id=='flip')return showCard(true);
+ if(d.q!==undefined&&L&&L.mode=='srs'){const c=L.q[L.i],q=+d.q;grade(c,q);S.st.rev++;if(q<3)L.q.push(c);else L.ok++;L.i++;save();return showCard(false)}
+ if(d.u){const u=BY[d.u];return start(mk(u,+d.l),'lesson',{u,li:+d.l})}
+ if(d.exam){const to=d.exam;return start(mkTest(LV[LV.indexOf(to)-1],12),'exam',{to})}
+ if(id=='place'||id=='replace')return start(LV.flatMap(l=>mkTest(l,3)),'place');
+ if(id=='beg'){S.placed=true;save();return render()}
+ if(id=='mist'){const q=shuf(S.mist).slice(0,10).map(m=>{const u=BY[m.u];return u?(m.k=='s'?mkEx('bd',u,'s',m.i):mkEx(Math.random()<.5?'te':'mc',u,'w',m.i,1)):null}).filter(Boolean);return q.length?start(q,'mist'):null}
+ if(id=='srs'||id=='srs2')return startSRS();
+ if(id=='cadd'){const f=$('#cf').value.trim(),b=$('#cb').value.trim();if(!f||!b)return toast('Remplissez le recto et le verso.');S.cards.push({id:'p'+Date.now(),f,b,d:'p',due:today(),ivl:0,ef:2.5,n:0});save();render();return toast('Carte ajoutée.')}
+ if(id=='cimpb'){let n=0;$('#cimp').value.split('\n').forEach((ln,i)=>{const p=ln.split(/\t| ; |;/);if(p.length>=2&&p[0].trim()&&p[1].trim()){S.cards.push({id:'p'+Date.now()+'_'+i,f:p[0].trim(),b:p[1].trim(),d:'p',due:today(),ivl:0,ef:2.5,n:0});n++}});save();render();return toast(n+' carte(s) importée(s).')}
+ if(d.del){S.cards=S.cards.filter(c=>c.id!==d.del);save();return render()}
+ if(id=='tvoice')return say('Welcome aboard. Let us learn English together.');
+ if(id=='buyf'){if(S.berry>=50&&S.freeze<2){S.berry-=50;S.freeze++;save();render();toast('Gel de série acheté.')}return}
+ if(id=='bcopy'){const s=JSON.stringify(S);const done=()=>toast('Sauvegarde copiée.');try{navigator.clipboard.writeText(s).then(done,()=>{$('#bimp').value=s;$('#bimp').select();toast('Copiez le texte affiché.')})}catch(e){$('#bimp').value=s;$('#bimp').select()}return}
+ if(id=='bload'){try{const o=JSON.parse($('#bimp').value);if(!o||typeof o!='object'||!o.st)throw 0;S=Object.assign(JSON.parse(JSON.stringify(D0)),o);save();render();toast('Sauvegarde restaurée.')}catch(e){toast('Cette sauvegarde est invalide.')}return}
+ if(id=='reset'){if(t.dataset.c){S=JSON.parse(JSON.stringify(D0));save();render();toast('Progression réinitialisée.')}else{t.dataset.c=1;t.textContent='Appuyez encore pour confirmer'}return}
+});
+document.addEventListener('change',ev=>{const id=ev.target.id;if(id=='goal')S.goal=+ev.target.value;else if(id=='rate')S.rate=+ev.target.value;else if(id=='auto')S.auto=ev.target.checked;else return;save();top()});
+$('#lzx').innerHTML=ic('x');
+render();
+}
+</script>
+</body></html>
