@@ -24,3 +24,17 @@ b:{s:'ada',en:"Fair enough. What would you suggest instead?",fr:"D'accord. Que p
 c:{s:'ada',en:"That makes sense. Let's draft a proposal by Friday.",fr:"C'est logique. Rédigeons une proposition d'ici vendredi.",ch:[{en:"Sounds good. I'll circulate a first draft on Wednesday.",fr:"Parfait. Je diffuserai un premier brouillon mercredi.",ok:1,go:'end'}]},
 end:{s:'ada',en:"Great, thanks everyone.",fr:"Parfait, merci à tous.",end:1}}}
 ];
+window.GLC.push(
+{id:'c5',t:'Prendre un taxi',lv:'A2',c:['bako'],n:{
+a:{s:'bako',en:"Hello! Where are you going?",fr:"Bonjour ! Où allez-vous ?",ch:[{en:"To the airport, please. How much is it?",fr:"À l'aéroport, s'il vous plaît. C'est combien ?",ok:1,go:'b'},{en:"I go to airport.",fr:"(phrase incorrecte)",ok:0,why:"On dit « I'm going to the airport » : présent continu et article the."}]},
+b:{s:'bako',en:"Ten thousand francs. The traffic is terrible today.",fr:"Dix mille francs. La circulation est terrible aujourd'hui.",ch:[{en:"That's too much. Can we agree on eight thousand?",fr:"C'est trop. On peut se mettre d'accord sur huit mille ?",ok:1,go:'c'},{en:"OK, let's go. I'm in a hurry.",fr:"D'accord, on y va. Je suis pressé.",ok:1,go:'d'}]},
+c:{s:'bako',en:"Eight thousand? OK, but I'm not using the motorway.",fr:"Huit mille ? D'accord, mais je ne prends pas l'autoroute.",ch:[{en:"Hmm, my flight is at six. Let's say nine thousand with the motorway.",fr:"Hum, mon vol est à six heures. Disons neuf mille avec l'autoroute.",ok:1,go:'d'},{en:"No problem, I have all the time.",fr:"Pas de problème, j'ai tout mon temps.",ok:1,go:'d'}]},
+d:{s:'bako',en:"Fasten your seatbelt. We'll be there in forty minutes.",fr:"Attachez votre ceinture. Nous y serons dans quarante minutes.",ch:[{en:"Great, thank you!",fr:"Parfait, merci !",ok:1,go:'end'}]},
+end:{s:'bako',en:"Have a safe flight!",fr:"Bon vol !",end:1}}},
+{id:'c6',t:'Chez le médecin',lv:'B1',c:['mira'],n:{
+a:{s:'mira',en:"Good morning. What seems to be the problem?",fr:"Bonjour. Quel est le problème ?",ch:[{en:"I've had a headache and a fever since yesterday.",fr:"J'ai mal à la tête et de la fièvre depuis hier.",ok:1,go:'b'},{en:"I have headache since yesterday.",fr:"(phrase incorrecte)",ok:0,why:"Avec since, il faut le present perfect et l'article : « I've had a headache since yesterday »."}]},
+b:{s:'mira',en:"I see. Have you taken any medicine?",fr:"Je vois. Avez-vous pris des médicaments ?",ch:[{en:"Just some paracetamol last night.",fr:"Juste du paracétamol hier soir.",ok:1,go:'c'},{en:"Yes, I have taken medicine yesterday.",fr:"(temps incorrect)",ok:0,why:"Avec yesterday, on utilise le prétérit : « I took some medicine yesterday »."}]},
+c:{s:'mira',en:"It's probably the flu. Rest, drink plenty of water, and come back if it gets worse.",fr:"C'est probablement la grippe. Reposez-vous, buvez beaucoup d'eau et revenez si ça empire.",ch:[{en:"Thank you, doctor. Should I stay home from school?",fr:"Merci, docteur. Dois-je rester à la maison au lieu d'aller en cours ?",ok:1,go:'d'}]},
+d:{s:'mira',en:"Yes, at least two days. Take care of yourself.",fr:"Oui, au moins deux jours. Prenez soin de vous.",ch:[{en:"I will. Goodbye!",fr:"Promis. Au revoir !",ok:1,go:'end'}]},
+end:{s:'mira',en:"Get well soon!",fr:"Bon rétablissement !",end:1}}}
+);
