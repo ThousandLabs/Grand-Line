@@ -20,16 +20,23 @@ const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="
 
 /* ---------- Personnages originaux ---------- */
 const CH={oro:{n:'Capitaine Oro',r:'capitaine du navire',sk:'#a0673a',h:'#222',bg:'#8fd3e0',sh:'#1d3557',hs:'beard',ac:'hat',p:.75},ada:{n:'Ada',r:'ingénieure de bord',sk:'#8d5524',h:'#1b1b1b',bg:'#ffd166',sh:'#2a9d8f',hs:'bun',ac:'glasses',p:1.15},bako:{n:'Bako',r:'commerçant du port',sk:'#5c3a1e',h:'#2b2b2b',bg:'#7fc8a9',sh:'#e76f51',hs:'short',ac:'cap',p:.9},noor:{n:'Noor',r:'journaliste',sk:'#c68642',h:'#3b2a1a',bg:'#bcd4ff',sh:'#6d597a',hs:'long',ac:'',p:1.25},theo:{n:'Theo',r:'chef cuisinier',sk:'#f1c27d',h:'#a0522d',bg:'#f4b6b6',sh:'#f8f9fa',hs:'curly',ac:'chef',p:1},mira:{n:'Mira',r:'grand-mère conteuse',sk:'#6b4226',h:'#e6e6e6',bg:'#d3c4ef',sh:'#9c6644',hs:'bun',ac:'',p:1.1}};
-function av(k,cl='av'){const c=CH[k];if(!c)return'';const top='<path d="M19 27a13 13 0 0 1 26 0c-4-5-9-7-13-7s-9 2-13 7Z" fill="'+c.h+'"/>';let back='',hair=top,extra='',mouth='<path d="M27 34q5 4 10 0" stroke="#1b1b1b" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
- if(c.hs=='long')back='<path d="M17 28a15 15 0 0 1 30 0v17H17Z" fill="'+c.h+'"/>';
- if(c.hs=='bun')extra='<circle cx="32" cy="12" r="5" fill="'+c.h+'"/>';
- if(c.hs=='curly')hair=[21,26,32,38,43].map((x,i)=>`<circle cx="${x}" cy="${[22,17,15,17,22][i]}" r="5" fill="${c.h}"/>`).join('');
- if(c.hs=='beard'){extra='<path d="M20 30c1 10 6 14 12 14s11-4 12-14c-3 5-7 7-12 7s-9-2-12-7Z" fill="'+c.h+'"/>';mouth='<path d="M28 36h8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'}
- let acc='';if(c.ac=='glasses')acc='<g stroke="#1b1b1b" stroke-width="1.4" fill="none"><circle cx="27" cy="28" r="4"/><circle cx="37" cy="28" r="4"/><path d="M31 28h2"/></g>';
- if(c.ac=='cap')acc='<path d="M19 23a13 13 0 0 1 26 0Z" fill="#e63946"/><rect x="40" y="21" width="11" height="3" rx="1.5" fill="#c1121f"/>';
- if(c.ac=='chef')acc='<path d="M21 19h22v-4c3 0 4-3 3-5-1-3-4-3-6-2-1-3-5-4-8-4s-7 1-8 4c-2-1-5-1-6 2-1 2 0 5 3 5Z" fill="#fff" stroke="#bbb"/>';
- if(c.ac=='hat')acc='<path d="M18 21h28l-4-8H22Z" fill="#1d3557"/><rect x="17" y="19" width="30" height="3" rx="1" fill="#f2b705"/>';
- return `<svg class="${cl}" viewBox="0 0 64 64" role="img" aria-label="${esc(c.n)}"><circle cx="32" cy="32" r="32" fill="${c.bg}"/>${back}<path d="M12 64c2-12 10-17 20-17s18 5 20 17Z" fill="${c.sh}"/><circle cx="32" cy="29" r="13" fill="${c.sk}"/>${hair}${extra}<circle cx="27" cy="28" r="1.6" fill="#1b1b1b"/><circle cx="37" cy="28" r="1.6" fill="#1b1b1b"/>${mouth}${acc}</svg>`}
+function av(k,cl='av'){const c=CH[k];if(!c)return'';const sk=c.sk,h=c.h,d='rgba(0,0,0,.14)',dk='#2b1d14';
+ let back='',hair='',over='',mouth=`<path d="M26.5 38q5.5 6 11 0Z" fill="#6b2323"/><path d="M29 40.6q3 1.6 6 0" fill="#ff8f8f"/>`;
+ if(c.hs=='long')back=`<path d="M12 31c0-15 8-22 20-22s20 7 20 22v20H12Z" fill="${h}"/>`;
+ if(c.hs=='short')hair=`<path d="M15.5 27c0-11 7-17.5 16.5-17.5S48.5 16 48.5 27c-2-5-6-8.5-11-9.5-2 2-6 3-10 2-4.5-.8-8 1.5-12 7.5Z" fill="${h}"/>`;
+ if(c.hs=='long')hair=`<path d="M15.5 27c0-11 7-17.5 16.5-17.5S48.5 16 48.5 27c-5-2-9-6-11-10-3 5-12 8-22 10Z" fill="${h}"/>`;
+ if(c.hs=='bun')hair=`<circle cx="32" cy="8.5" r="6.5" fill="${h}"/><path d="M15.5 27c0-11 7-17.5 16.5-17.5S48.5 16 48.5 27c-3-5-9-8-16.5-8s-13.5 3-16.5 8Z" fill="${h}"/>`;
+ if(c.hs=='curly')hair=[[18,22],[22,15],[29,11],[36,11],[42,15],[46,22],[32,15]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="${h}"/>`).join('');
+ if(c.hs=='beard'){hair=`<path d="M15.5 27c0-11 7-17.5 16.5-17.5S48.5 16 48.5 27c-3-4-9-6.5-16.5-6.5S18.5 23 15.5 27Z" fill="${h}"/>`;over=`<path d="M16 31c1 12 7 18 16 18s15-6 16-18c-3 4-6 6-9 6.5-2-2-4.5-3-7-3s-5 1-7 3c-3-.5-6-2.5-9-6.5Z" fill="${h}"/><path d="M28 39.5q4 2.6 8 0" stroke="#f4e3d3" stroke-width="2" fill="none" stroke-linecap="round"/>`;mouth=''}
+ let acc='';
+ if(c.ac=='glasses')acc=`<g fill="none" stroke="#1f2a44" stroke-width="2.2"><rect x="20" y="24.5" width="11" height="9" rx="4"/><rect x="33" y="24.5" width="11" height="9" rx="4"/><path d="M31 28.5h2"/></g>`;
+ if(c.ac=='cap')acc=`<path d="M15 25c0-10 7.5-15.5 17-15.5S49 15 49 25Z" fill="#e63946"/><path d="M15 25c0-10 7.5-15.5 17-15.5" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="3"/><path d="M38 24h16a3 3 0 0 1 0 5H38Z" fill="#b5172a"/><circle cx="32" cy="10" r="2" fill="#b5172a"/>`;
+ if(c.ac=='chef')acc=`<path d="M17 20h30v-5c4 0 6-4 4.5-7.5-1.5-3.5-5.5-4-8-2.5-1.5-3.5-6-5-11.5-5S22 1.5 20.5 5c-2.5-1.5-6.5-1-8 2.5C11 11 13 15 17 15Z" fill="#fff"/><rect x="17" y="16" width="30" height="6" rx="2" fill="#e9ecef"/>`;
+ if(c.ac=='hat')acc=`<path d="M13 21.5c4-9 11-13 19-13s15 4 19 13Z" fill="#1d3557"/><rect x="12" y="19.5" width="40" height="5" rx="2.5" fill="#14213d"/><path d="M13 21h38" stroke="#f2b705" stroke-width="2"/><circle cx="32" cy="14.5" r="3" fill="#f2b705"/>`;
+ const ear=`<circle cx="15.5" cy="31" r="4" fill="${sk}"/><circle cx="48.5" cy="31" r="4" fill="${sk}"/><circle cx="15.5" cy="31" r="1.8" fill="${d}"/><circle cx="48.5" cy="31" r="1.8" fill="${d}"/>`;
+ const eye=(x)=>`<ellipse cx="${x}" cy="29" rx="4.2" ry="4.8" fill="#fff"/><circle cx="${x+.7}" cy="29.8" r="2.5" fill="${dk}"/><circle cx="${x+1.5}" cy="28.6" r=".9" fill="#fff"/>`;
+ const brow=c.hs=='beard'?h:(k=='mira'?'#bdbdbd':h);
+ return `<svg class="${cl}" viewBox="0 0 64 64" role="img" aria-label="${esc(c.n)}"><defs><clipPath id="cp${k}"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#cp${k})"><circle cx="32" cy="32" r="32" fill="${c.bg}"/><circle cx="50" cy="12" r="14" fill="rgba(255,255,255,.18)"/>${back}<path d="M8 66c0-14 10-21 24-21s24 7 24 21Z" fill="${c.sh}"/><path d="M26 45l6 6 6-6Z" fill="rgba(0,0,0,.12)"/><rect x="27.5" y="37" width="9" height="10" rx="3" fill="${sk}"/><rect x="27.5" y="37" width="9" height="4" fill="${d}"/>${ear}<rect x="16" y="12" width="32" height="34" rx="15" fill="${sk}"/><path d="M40 13.5c5 2.5 8 7.5 8 13.5v4c0 8.5-6 14.5-14 15 7-3 10-9 10-16v-5c0-5-1.5-9-4-11.5Z" fill="${d}"/>${hair}<path d="M21.5 23.5q4.5-2.6 8.5 0M34 23.5q4.5-2.6 8.5 0" stroke="${brow}" stroke-width="2.4" fill="none" stroke-linecap="round"/>${eye(25.5)}${eye(38.5)}<path d="M32 31.5q-2.6 3.6 0 4.6" stroke="${d}" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="21.5" cy="36" r="2.8" fill="#ff6b6b" opacity=".28"/><circle cx="42.5" cy="36" r="2.8" fill="#ff6b6b" opacity=".28"/>${mouth}${over}${acc}${k=='mira'?'<circle cx="15.5" cy="36" r="1.6" fill="#f2b705"/><circle cx="48.5" cy="36" r="1.6" fill="#f2b705"/>':''}</g></svg>`}
 
 /* ---------- Histoires ---------- */
 const Q=(q,o)=>({q,o,a:o[0]});

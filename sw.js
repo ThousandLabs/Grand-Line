@@ -1,5 +1,5 @@
 /* Grand Line — service worker : appli disponible hors ligne, mises à jour automatiques */
-const CACHE = 'grand-line-v5';
+const CACHE = 'grand-line-v6';
 const PREFIX = 'grand-line-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './app.js', './license.js', './logo.js', './data/base.js', './data/b1.js', './data/b2.js', './data/c1.js', './data/c1b.js', './data/c2.js', './data/d1.js', './data/d2.js', './data/d3.js', './data/d4.js', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const EXTRA = ['./data/decks.js','./data/more.js'];
