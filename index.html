@@ -144,6 +144,7 @@ footer{text-align:center;font-size:13px;color:var(--mut);padding:10px 0 20px}
 footer a{color:var(--sea)}
 </style>
 
+<script src="data/b1.js"></script><script src="data/b2.js"></script><script src="data/c1.js"></script><script src="data/c2.js"></script>
 <script>
 {
 const RAW={
@@ -232,6 +233,7 @@ C2:[
 "Argumenter avec précision|Concession et nuance : admittedly, notwithstanding, albeit.|admittedly=certes;notwithstanding=nonobstant;albeit=quoique;whereas=tandis que;hence=d'où;thereby=de ce fait;arguably=sans doute;inevitably=inévitablement|The plan worked, albeit slowly.=Le plan a fonctionné, quoique lentement.;Admittedly, the cost is high.=Certes, le coût est élevé.;Prices rose, hence the protests.=Les prix ont augmenté, d'où les manifestations.;It is arguably the best solution.=C'est sans doute la meilleure solution."
 ]};
 
+try{const X=window.GLX||{};Object.keys(X).forEach(l=>{RAW[l]=(RAW[l]||[]).concat(X[l])})}catch(e){}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
