@@ -36,7 +36,7 @@ button{cursor:pointer;border:0;background:none}
 .stat{display:flex;align-items:center;gap:4px;font-weight:600;font-size:15px;white-space:nowrap}
 .stat.f{color:#e8590c}.stat.x{color:var(--sea)}.stat.b{color:#b08800}
 </style>
-<header class="top"><div class="wrap"><div class="brand"><span id="blogo"></span>Grand Line</div><span class="stat f" id="tS"></span><span class="stat x" id="tX"></span><span class="stat b" id="tB"></span></div></header>
+<header class="top"><div class="wrap"><div class="brand"><span id="blogo"></span>Grand Line</div><span class="stat f" id="tS"></span><span class="stat x" id="tX"></span><span class="stat b" id="tB"></span><button id="tG" data-tab="set" aria-label="Paramètres" class="tg"></button></div></header>
 
 <style>
 main{padding:20px 0 30px}
@@ -230,6 +230,20 @@ body.gl-locked{overflow:hidden}
 .fb .in>.btn.ghost{flex:1 1 auto;min-height:50px}
 .fb .fbt{flex:1 1 auto}
 .gr button{min-height:64px;font-size:15px}
+</style>
+<style>
+.tg{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:var(--mut)}
+.pgt{font-size:26px;margin:4px 0 14px}
+#cel{position:fixed;inset:0;z-index:65;background:var(--bg);display:grid;place-items:center;padding:24px}#cel[hidden]{display:none}
+.celin{max-width:420px;width:100%;display:grid;gap:14px;justify-items:center;text-align:center}
+.celic{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--sun) 22%,var(--card));animation:bounce .7s}
+.celic .i{width:78px;height:78px;color:#e8590c}.celic.badge .i,.celic.level .i{color:var(--sun)}.celic.unit .i{color:var(--sea)}
+.celic.streak .i,.celic.mile .i{animation:flick 1.2s ease-in-out infinite}@keyframes flick{50%{transform:scale(1.08) rotate(-3deg)}}
+.celn{font-family:Outfit;font-weight:700;font-size:76px;line-height:1;color:#e8590c}.celn.bump{animation:bounce .6s}
+.week{display:flex;gap:8px}.week span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--line);color:var(--mut)}.week span.on{background:#e8590c;color:#fff}
+.shop{display:flex;gap:12px;align-items:center}.sw{width:48px;height:48px;border-radius:14px;flex:none}
+.shopb .i.big{width:44px;height:44px;color:#b08800}.shopb h2{font-size:30px}
+.opt.hintc{border-color:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 40%,transparent)}.hintp{font-weight:600;color:#b08800}
 </style>
 <script src="data/base.js"></script><script src="data/a1b.js"></script><script src="data/a2b.js"></script><script src="data/b1.js"></script><script src="data/b1b.js"></script><script src="data/b2.js"></script><script src="data/b2b.js"></script><script src="data/c1.js"></script><script src="data/c1b.js"></script><script src="data/c2.js"></script><script src="data/c2b.js"></script><script src="data/d1.js"></script><script src="data/d2.js"></script><script src="data/d3.js"></script><script src="data/d4.js"></script>
 <script src="data/stories.js"></script><script src="data/st2.js"></script><script src="data/pf.js"></script><script src="data/grammar.js"></script><script src="data/convos.js"></script><script src="data/cv2.js"></script><script src="data/d5.js"></script><script src="logo.js"></script><script src="license.js"></script><script src="app.js"></script>
