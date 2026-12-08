@@ -11,7 +11,7 @@ var GLL=(function(){
   var APP='Grand Line',APPK='grandline',TEAM='Thousand Labs',CONTACT='221711216581',CONTACT_FMT='71 121 65 81',PRICE='3 000 F',SITE='https://thousandlabs.github.io/grand-line/';
   var LIC_KEY='grandline_licence',ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789',TRIAL_MS=48*3600*1000;
   /* Clé publique Grand Line (créée dans Thousand Admin). Tant qu'elle est vide, seul l'essai gratuit fonctionne. */
-  var GL_PUB=null;
+  var GL_PUB={"kty":"EC","crv":"P-256","x":"ejwmUhb2qA3ggGcRruqqq3FYQJmsfnTD0aJFjYn2pQ0","y":"0TVmP8y4zpN0y8E_WN3_Ie__PN0NwY97igMzyCQrfOE"};
   var OK=false,timer=null,onStart=null,started=false;
   var $=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
