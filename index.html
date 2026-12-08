@@ -252,6 +252,21 @@ body.gl-locked{overflow:hidden}
 .x2{background:var(--sun);color:#1d1600;font-size:11px;font-weight:800;border-radius:6px;padding:1px 5px;margin-left:4px}
 .celic.chest .i{color:#b08800;animation:wig 1s ease-in-out 2}
 </style>
+<style>
+.fade{animation:fd .25s ease-out}@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+.btn,.opt,.pb,.tile,.lb,.chip,.sti,.pi,nav.bot button,.aud{transition:transform .12s ease,background-color .2s,border-color .2s}
+.btn:active,.opt:active,.pb:active,.tile:active,.lb:active,.chip:active,.sti:active,.pi:active,.aud:active{transform:scale(.96)}
+.top{backdrop-filter:saturate(1.4) blur(10px);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+nav.bot{box-shadow:0 -4px 18px rgba(0,0,0,.06)}
+nav.bot button{position:relative}nav.bot button.a::before{content:"";position:absolute;top:-6px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--sea)}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.unit{transition:box-shadow .2s}.unit.on{box-shadow:0 0 0 2px var(--sun),0 6px 18px color-mix(in srgb,var(--sun) 20%,transparent)}
+.ubar{height:6px;border-radius:4px;background:var(--line);margin:6px 0 2px;overflow:hidden}.ubar i{display:block;height:100%;background:var(--sea);border-radius:4px}
+.unit.ok .ubar i{background:var(--ok)}
+.lvl>summary{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.tour p{margin:0}.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--sea);width:22px;border-radius:4px}
+.hint{font-size:15px}.prompt span{line-height:1.25}
+</style>
 <script src="data/base.js"></script><script src="data/a1b.js"></script><script src="data/a2b.js"></script><script src="data/b1.js"></script><script src="data/b1b.js"></script><script src="data/b2.js"></script><script src="data/b2b.js"></script><script src="data/c1.js"></script><script src="data/c1b.js"></script><script src="data/c2.js"></script><script src="data/c2b.js"></script><script src="data/d1.js"></script><script src="data/d2.js"></script><script src="data/d3.js"></script><script src="data/d4.js"></script>
 <script src="data/stories.js"></script><script src="data/st2.js"></script><script src="data/pf.js"></script><script src="data/grammar.js"></script><script src="data/convos.js"></script><script src="data/cv2.js"></script><script src="data/d5.js"></script><script src="logo.js"></script><script src="license.js"></script><script src="app.js"></script>
 </body></html>
