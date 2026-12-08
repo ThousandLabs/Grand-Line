@@ -1,5 +1,5 @@
 /* Grand Line — service worker : appli disponible hors ligne, mises à jour automatiques */
-const CACHE = 'grand-line-v31';
+const CACHE = 'grand-line-v32';
 const PREFIX = 'grand-line-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './app.js', './license.js', './logo.js', './data/stories.js', './data/st2.js', './data/pf.js', './data/grammar.js', './data/convos.js', './data/cv2.js', './data/d5.js', './data/base.js', './data/a1b.js', './data/a2b.js', './data/b1.js', './data/b1b.js', './data/b2.js', './data/b2b.js', './data/c1.js', './data/c1b.js', './data/c2.js', './data/c2b.js', './data/d1.js', './data/d2.js', './data/d3.js', './data/d4.js', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const EXTRA = ['./data/decks.js','./data/more.js'];
@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  if (/\.(js|webmanifest)$/i.test(path) && new URL(r.url).origin === location.origin) {
+  if (/\.(js|webmanifest|json)$/i.test(path) && new URL(r.url).origin === location.origin) {
     e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); } return res; }).catch(() => caches.match(r, { ignoreSearch: true })));
     return;
   }
