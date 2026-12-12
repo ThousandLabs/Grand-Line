@@ -101,5 +101,5 @@ var GLL=(function(){
   /* ---------- Démarrage ---------- */
   function boot(start){onStart=start;var l=get();checkSig(l.sig).then(function(ok){OK=!!ok;if(OK)return unlock();heal(true);var t=trial();if(t.active)enterTrial(false);else lock()})}
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
-  return{boot:boot,bar:bar,card:card,instUpd:instUpd,ok:function(){return OK},dev:function(){return get().dev}};
+  return{contact:CONTACT,boot:boot,bar:bar,card:card,instUpd:instUpd,ok:function(){return OK},dev:function(){return get().dev}};
 })();
