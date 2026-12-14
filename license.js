@@ -4,12 +4,12 @@
    • Le client l'envoie sur WhatsApp ; le vendeur génère le code d'activation avec
      Thousand Admin (onglet Grand Line), qui signe l'identifiant (ECDSA P-256).
    • L'appli ne contient que la clé PUBLIQUE : impossible de fabriquer un code.
-   • Essai gratuit de 48 h, une fois par appareil ; horloge reculée = essai terminé.
+   • Essai gratuit de 72 h, une fois par appareil ; horloge reculée = essai terminé.
    • Transfert de licence vers un nouveau téléphone (vérifié dans Thousand Admin).
    ===================================================================== */
 var GLL=(function(){
   var APP='Grand Line',APPK='grandline',TEAM='Thousand Labs',CONTACT='221711216581',CONTACT_FMT='71 121 65 81',PRICE='3 000 F',SITE='https://thousandlabs.github.io/Grand-Line/';
-  var LIC_KEY='grandline_licence',ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789',TRIAL_MS=48*3600*1000;
+  var LIC_KEY='grandline_licence',ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789',TRIAL_MS=72*3600*1000;
   /* Clé publique Grand Line (créée dans Thousand Admin). Tant qu'elle est vide, seul l'essai gratuit fonctionne. */
   var GL_PUB={"kty":"EC","crv":"P-256","x":"ejwmUhb2qA3ggGcRruqqq3FYQJmsfnTD0aJFjYn2pQ0","y":"0TVmP8y4zpN0y8E_WN3_Ie__PN0NwY97igMzyCQrfOE"};
   var OK=false,timer=null,onStart=null,started=false;
@@ -27,7 +27,7 @@ var GLL=(function(){
   function unb64u(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
   function checkSig(sig){var c=sigOf(sig);if(!c||!GL_PUB||!(window.crypto&&crypto.subtle))return Promise.resolve(false);var x=get().xfer;if(x&&x.sig===c)return Promise.resolve(false);
     return crypto.subtle.importKey('jwk',GL_PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']).then(function(k){return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,unb64u(c),new TextEncoder().encode(get().dev))}).catch(function(){return false})}
-  /* ---------- Essai gratuit 48 h ---------- */
+  /* ---------- Essai gratuit 72 h ---------- */
   function trial(){var l=get(),s=+l.trial||0;if(l.xfer)return{started:true,active:false,left:0};if(!s)return{started:false,active:false,left:0};var n=Date.now(),seen=Math.max(+l.seen||0,s);var left=n<seen-10*60*1000?0:Math.max(0,s+TRIAL_MS-n);return{started:true,active:left>0,left:left,back:n<seen-10*60*1000}}
   /* Traces de l'essai : la date de début est recopiée à 4 endroits (stockage, cookie, base interne, cache). */
   var TLT=(function(){var K='tl_trial_'+APPK,okv=function(v){return v>1.6e12&&v<4e12};
@@ -54,8 +54,8 @@ var GLL=(function(){
   function lock(msg){var l=get(),ti=trial(),el=$('#glock');if(!el){el=document.createElement('div');el.id='glock';document.body.appendChild(el)}document.body.classList.add('gl-locked');
     var head;if(l.xfer)head='<h2>Licence transférée</h2><p class="mut">Cette licence a été transférée vers un autre téléphone le '+new Date(l.xfer.at).toLocaleDateString('fr-FR')+'. Pour réutiliser '+APP+' ici, il faut un nouveau code.</p><div class="card"><b>Code de transfert : '+esc(l.xfer.code)+'</b><p class="small mut">Envoyez ce code et la preuve de licence au vendeur s\'il ne les a pas encore reçus.</p><a class="btn" href="'+wa('Bonjour, je souhaite transférer ma licence '+APP+' vers un nouveau téléphone.\n\nAncien identifiant : '+l.dev+'\nCode de transfert : '+l.xfer.code+'\nPreuve de licence : '+l.xfer.sig+'\n\nNouvel identifiant : '+(l.xfer.nid||''))+'" target="_blank" rel="noopener">'+I(IC.msg)+'Envoyer sur WhatsApp</a></div>';
     else if(ti.back)head='<h2>Appli verrouillée</h2><p class="mut">L\'heure de cet appareil a été reculée pendant l\'essai gratuit. Seul un code d\'activation peut débloquer '+APP+'.</p>';
-    else if(ti.started)head='<h2>Votre essai de 48 h est terminé</h2><p class="mut">Merci d\'avoir essayé '+APP+' ! Votre progression, vos cartes et vos badges sont conservés : activez l\'appli pour continuer votre traversée.</p>';
-    else head='<h2>Bienvenue à bord de '+APP+'</h2><p class="mut">L\'appli complète pour apprendre l\'anglais, du niveau A1 au C2 : leçons, histoires, prononciation, cartes et défis. Essayez-la gratuitement pendant 48 h, sans rien payer.</p><button class="btn sun big" data-gl="trial">'+I(IC.gift)+'Commencer l\'essai gratuit de 48 h</button>';
+    else if(ti.started)head='<h2>Votre essai de 72 h est terminé</h2><p class="mut">Merci d\'avoir essayé '+APP+' ! Votre progression, vos cartes et vos badges sont conservés : activez l\'appli pour continuer votre traversée.</p>';
+    else head='<h2>Bienvenue à bord de '+APP+'</h2><p class="mut">L\'appli complète pour apprendre l\'anglais, du niveau A1 au C2 : leçons, histoires, prononciation, cartes et défis. Essayez-la gratuitement pendant 72 h, sans rien payer.</p><button class="btn sun big" data-gl="trial">'+I(IC.gift)+'Commencer l\'essai gratuit de 72 h</button>';
     el.innerHTML='<div class="glin"><div class="gllogo">'+(window.GL_LOGO||'')+'</div>'+head+
       '<div class="card"><h3>'+I(IC.key)+' Activer '+APP+'</h3><p class="small">Licence à vie pour cet appareil : <b>'+PRICE+'</b>, paiement unique.</p><ol class="small glst"><li>Envoyez votre identifiant au vendeur sur WhatsApp ('+CONTACT_FMT+').</li><li>Après le paiement (Wave ou Orange Money), vous recevez votre code d\'activation.</li><li>Collez le code ci-dessous et touchez « Activer ».</li></ol>'+idBlock()+
       '<a class="btn sun big" style="margin:10px 0" href="'+wa(buyMsg())+'" target="_blank" rel="noopener">'+I(IC.msg)+'Envoyer mon identifiant sur WhatsApp</a><p class="small mut" style="margin:-4px 0 8px">WhatsApp s\'ouvre avec le message déjà rempli : il ne reste qu\'à toucher Envoyer.</p>'+
@@ -64,7 +64,7 @@ var GLL=(function(){
       '<div class="card" data-tli></div>'+brand()+'<p class="small mut" style="text-align:center">Sur iPhone, installez l\'appli avant de l\'activer, puis ouvrez-la toujours depuis son icône.</p></div>';
     instUpd();window.scrollTo(0,0)}
   function unlock(){document.body.classList.remove('gl-locked');var el=$('#glock');if(el)el.remove();if(!started&&onStart){started=true;onStart()}else if(window.GLRender)window.GLRender()}
-  function enterTrial(first){touch();unlock();if(!timer)timer=setInterval(tick,30000);if(first)toast('Essai gratuit activé : 48 h pour tout découvrir.')}
+  function enterTrial(first){touch();unlock();if(!timer)timer=setInterval(tick,30000);if(first)toast('Essai gratuit activé : 72 h pour tout découvrir.')}
   function tick(){if(OK){clearInterval(timer);timer=null;return}touch();if(!trial().active){clearInterval(timer);timer=null;lock();return}var b=$('#gltb');if(b)b.outerHTML=bar()}
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&timer)tick()});
   function bar(){if(OK)return '';var t=trial();if(!t.active)return '';return '<div id="gltb" class="card gltb">'+I(IC.gift)+'<span style="flex:1">Essai gratuit : il reste <b>'+fmt(t.left)+'</b>.</span><button class="btn sun" data-gl="buy">Activer</button></div>'}
