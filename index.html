@@ -394,4 +394,21 @@ nav.bot button{position:relative}nav.bot button.a::before{content:"";position:ab
 .xn{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}.xb{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;font-size:13px;font-weight:600;color:var(--sea);min-height:40px}.xb:disabled{opacity:.45;cursor:default}.xb.ch{color:#b08800}.xb.ch.rd{border-color:var(--sun);animation:wig 1.4s ease-in-out infinite}.xmas{margin-left:auto}
 #nsh{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}#nsh[hidden]{display:none}
 .nsin{background:var(--card);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:560px;display:grid;gap:8px;animation:up .25s ease-out}.nsin p{margin:0}
-</style></body></html>
+</style><script>/* Thousand Labs — statistiques anonymes : un identifiant d'appareil tiré au hasard, l'appli et l'événement
+   (visite du jour, essai, activation). Rien d'autre n'est envoyé. Sans adresse de collecte, rien ne part. */
+(function(){var EP='',APP='grandline';
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function j(k){try{return JSON.parse(g(k))||{}}catch(e){return{}}}
+function ok(f){try{return!!f()}catch(e){return false}}
+var TRIAL=function(){return !!j('grandline_licence').trial},ACTIVE=function(){return window.GLL&&GLL.ok()};
+var dev=g('tl_dev');if(!dev||!/^[a-z0-9]{6,32}$/.test(dev)){dev=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,20);s('tl_dev',dev)}
+var DK='tl_stats_'+APP,QK='tl_stats_q';
+function push(v,flag){var d=j(DK);if(d[flag])return;d[flag]=1;s(DK,JSON.stringify(d));var q=g(QK);try{q=JSON.parse(q)||[]}catch(e){q=[]}q.push({a:APP,v:v,d:dev,t:Date.now()});s(QK,JSON.stringify(q.slice(-300)));send()}
+var busy=false;function send(){if(!EP||busy||navigator.onLine===false)return;var q;try{q=JSON.parse(g(QK))||[]}catch(e){q=[]}if(!q.length)return;var lot=q.slice(0,50);busy=true;
+fetch(EP,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({e:lot})}).then(function(){var r;try{r=JSON.parse(g(QK))||[]}catch(e){r=[]}s(QK,JSON.stringify(r.slice(lot.length)));busy=false;if(r.length>lot.length)send()},function(){busy=false})}
+function check(){var day=new Date().toISOString().slice(0,10);push('visite','v'+day);if(ok(TRIAL))push('essai','essai');if(ok(ACTIVE))push('activation','activation');
+var d=j(DK),old=Object.keys(d).filter(function(k){return/^v\d/.test(k)&&k<'v'+new Date(Date.now()-40*864e5).toISOString().slice(0,10)});if(old.length){old.forEach(function(k){delete d[k]});s(DK,JSON.stringify(d))}}
+setTimeout(check,3000);setInterval(check,60000);addEventListener('online',send);document.addEventListener('visibilitychange',function(){if(!document.hidden)check()})})();
+</script>
+</body></html>
