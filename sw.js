@@ -1,21 +1,22 @@
 /* Grand Line — service worker : appli disponible hors ligne, mises à jour automatiques.
-   À chaque mise à jour : changer V ici ET les « ?v= » d'index.html (même numéro). */
-const V = '42';
+   À chaque mise à jour : node outils/assembler.js <numéro suivant>. */
+const V = '43';
 const CACHE = 'grand-line-v' + V;
 const PREFIX = 'grand-line-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const AUDIO = 'grand-line-audio'; /* voix déjà entendues : gardées d'une version à l'autre */
+/* Voix réenregistrées sous le même nom : l'ancienne copie est retirée des téléphones */
+const REFAITES = ['759e84a5', '6899cbe2', '620b73b9'];
 const q = u => u + '?v=' + V;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './audio/index.json', './fonts/nunito.woff2', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png']
   .concat(['./style.css', './app.js', './license.js', './logo.js', './line.js', './stats.js',
-    './data/base.js', './data/a1b.js', './data/a2b.js', './data/b1.js', './data/b1b.js', './data/b2.js', './data/b2b.js', './data/c1.js', './data/c1b.js', './data/c2.js', './data/c2b.js',
-    './data/d1.js', './data/d2.js', './data/d3.js', './data/d4.js', './data/d5.js', './data/stories.js', './data/st2.js', './data/st3.js', './data/pf.js', './data/grammar.js', './data/convos.js', './data/cv2.js', './data/defs.js', './data/pods.js', './data/extra.js'].map(q));
+    './data/tout.js', './data/defs.js'].map(q));
 const EXTRA = ['./vendor/jszip.min.js', './vendor/sql-wasm.js', './vendor/sql-wasm.wasm']; /* import Anki : sans bloquer l'installation si l'un échoue */
 const OFFLINE = () => new Response(
         '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif;padding:24px;text-align:center"><h2>Hors ligne</h2><p>Ouvrez l\'appli une fois avec une connexion pour l\'activer hors ligne, puis réessayez.</p></body>',
         { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 const fresh = u => new Request(u, { cache: 'no-cache' });
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(fresh)).then(() => Promise.all(EXTRA.map(u => c.add(fresh(u)).catch(() => {})))))); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => caches.open(AUDIO)).then(c => Promise.all(REFAITES.map(h => c.delete('./audio/' + h + '.mp3')))).then(() => self.clients.claim())); });
 
 /* Voix : le lecteur demande des morceaux (Range) que le cache refuse d'enregistrer.
    On télécharge donc le fichier entier une fois, puis on sert les morceaux nous-mêmes, même hors ligne. */
@@ -38,19 +39,11 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(r).then(keep).catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || OFFLINE())));
     return;
   }
-  /* La page : réseau d'abord (pour recevoir les mises à jour), copie enregistrée au bout de 3 s ou hors ligne.
-     On n'enregistre que la vraie page (pas une erreur 404 ni la page de connexion d'un wifi public). */
+  /* La page : copie enregistrée tout de suite (ouverture immédiate, même sur un réseau lent).
+     Le navigateur vérifie sw.js à chaque ouverture : une nouvelle version s'installe en arrière-plan,
+     l'appli propose « Actualiser », et elle est de toute façon utilisée à l'ouverture suivante. */
   if (r.mode === 'navigate' && (path.endsWith('/') || path.endsWith('/index.html'))) {
-    const good = res => res && res.ok && !res.redirected && res.type === 'basic';
-    const net = fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' });
-    e.waitUntil(net.then(() => {}, () => {}));
-    const cached = () => caches.open(CACHE).then(c => c.match('./index.html'));
-    e.respondWith(new Promise(done => {
-      let sent = false; const send = x => { if (!sent && x) { sent = true; done(x); } };
-      const timer = setTimeout(() => cached().then(send), 3000);
-      net.then(res => { if (good(res)) { clearTimeout(timer); send(res); } else cached().then(m => { clearTimeout(timer); send(m || res); }); })
-        .catch(() => { clearTimeout(timer); cached().then(m => send(m || OFFLINE())); });
-    }));
+    e.respondWith(caches.open(CACHE).then(c => c.match('./index.html')).then(m => m || fetch(r)).catch(() => OFFLINE()));
     return;
   }
   /* Liste des voix : la plus récente possible */

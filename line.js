@@ -17,18 +17,18 @@ const ARMS={
 /* Ailerons devant le ventre, pour tenir un objet */
 const HANDS=`<ellipse cx="42" cy="90" rx="6.5" ry="13" fill="${NV2}" transform="rotate(-40 42 90)"/><ellipse cx="78" cy="90" rx="6.5" ry="13" fill="${NV2}" transform="rotate(40 78 90)"/>`;
 const EYES={
- n:`<g class="lne"><ellipse cx="51" cy="42" rx="4" ry="5.2" fill="${INK}"/><ellipse cx="69" cy="42" rx="4" ry="5.2" fill="${INK}"/><circle cx="52.4" cy="40.2" r="1.5" fill="#fff"/><circle cx="70.4" cy="40.2" r="1.5" fill="#fff"/></g>`,
- h:`<path d="M46 43q5-6 10 0M64 43q5-6 10 0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+ n:`<g class="lne"><g class="lnp"><ellipse cx="50" cy="42" rx="5.4" ry="6.9" fill="${INK}"/><circle cx="51.9" cy="39.6" r="2.1" fill="#fff"/><circle cx="48.3" cy="44.6" r="1" fill="#fff" opacity=".85"/><ellipse cx="70" cy="42" rx="5.4" ry="6.9" fill="${INK}"/><circle cx="71.9" cy="39.6" r="2.1" fill="#fff"/><circle cx="68.3" cy="44.6" r="1" fill="#fff" opacity=".85"/></g></g>`,
+ h:`<path d="M44 44q6-7.5 12 0M64 44q6-7.5 12 0" stroke="${INK}" stroke-width="3.1" fill="none" stroke-linecap="round"/>`,
  c:`<path d="M46 42q5 3.5 10 0M64 42q5 3.5 10 0" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
- w:`<ellipse cx="51" cy="41" rx="5" ry="6.6" fill="${INK}"/><ellipse cx="69" cy="41" rx="5" ry="6.6" fill="${INK}"/><circle cx="52.6" cy="38.8" r="1.9" fill="#fff"/><circle cx="70.6" cy="38.8" r="1.9" fill="#fff"/><path d="M45 31l10-2M75 31l-10-2" stroke="${NV}" stroke-width="2" stroke-linecap="round"/>`,
- s:`<g class="lne"><ellipse cx="51" cy="43" rx="3.8" ry="4.6" fill="${INK}"/><ellipse cx="69" cy="43" rx="3.8" ry="4.6" fill="${INK}"/><circle cx="52.2" cy="41.6" r="1.3" fill="#fff"/><circle cx="70.2" cy="41.6" r="1.3" fill="#fff"/></g><path d="M45 37l9-3M75 37l-9-3" stroke="${NV}" stroke-width="2.2" stroke-linecap="round"/>`,
- k:`<ellipse cx="51" cy="42" rx="4" ry="5.2" fill="${INK}"/><circle cx="52.4" cy="40.2" r="1.5" fill="#fff"/><path d="M64 43q5-5 10 0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
- u:`<g class="lne"><ellipse cx="51" cy="42" rx="4" ry="5.2" fill="${INK}"/><ellipse cx="69" cy="42" rx="4" ry="5.2" fill="${INK}"/><circle cx="52.6" cy="39.4" r="1.6" fill="#fff"/><circle cx="70.6" cy="39.4" r="1.6" fill="#fff"/></g><path d="M64 33q5-3 10 0" stroke="${NV}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+ w:`<g class="lnp"><ellipse cx="50" cy="41" rx="6.5" ry="8.3" fill="${INK}"/><circle cx="51.9" cy="38.6" r="2.5" fill="#fff"/><circle cx="48.3" cy="43.6" r="1" fill="#fff" opacity=".85"/><ellipse cx="70" cy="41" rx="6.5" ry="8.3" fill="${INK}"/><circle cx="71.9" cy="38.6" r="2.5" fill="#fff"/><circle cx="68.3" cy="43.6" r="1" fill="#fff" opacity=".85"/></g>`,
+ s:`<g class="lne"><g class="lnp"><ellipse cx="50" cy="43.5" rx="5.1" ry="6.6" fill="${INK}"/><circle cx="51.9" cy="41.1" r="2.0" fill="#fff"/><circle cx="48.3" cy="46.1" r="1" fill="#fff" opacity=".85"/><ellipse cx="70" cy="43.5" rx="5.1" ry="6.6" fill="${INK}"/><circle cx="71.9" cy="41.1" r="2.0" fill="#fff"/><circle cx="68.3" cy="46.1" r="1" fill="#fff" opacity=".85"/></g></g><path d="M43 36l9-3.4M77 36l-9-3.4" stroke="${NV}" stroke-width="2.4" stroke-linecap="round"/>`,
+ k:`<g class="lnp"><ellipse cx="50" cy="42" rx="5.4" ry="6.9" fill="${INK}"/><circle cx="51.9" cy="39.6" r="2.1" fill="#fff"/><circle cx="48.3" cy="44.6" r="1" fill="#fff" opacity=".85"/></g><path d="M64 43.5q6-6.5 12 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ u:`<g class="lne"><g class="lnp"><ellipse cx="50" cy="41" rx="5.4" ry="6.9" fill="${INK}"/><circle cx="51.9" cy="38.6" r="2.1" fill="#fff"/><circle cx="48.3" cy="43.6" r="1" fill="#fff" opacity=".85"/><ellipse cx="70" cy="41" rx="5.4" ry="6.9" fill="${INK}"/><circle cx="71.9" cy="38.6" r="2.1" fill="#fff"/><circle cx="68.3" cy="43.6" r="1" fill="#fff" opacity=".85"/></g></g><path d="M64 31q6-3.4 12 0" stroke="${NV}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
  d:`<path d="M46.5 44q4.5 2.5 9 0M64.5 44q4.5 2.5 9 0" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
  g:`<path d="M42 38h15v4q-1 6-7.5 6T42 42ZM63 38h15v4q-1 6-7.5 6T63 42Z" fill="${INK}"/><path d="M57 39.5h6" stroke="${INK}" stroke-width="2"/><path d="M45 40l4 0" stroke="#fff" stroke-width="1.2" opacity=".7"/>`
 };
 const BEAK={
- c:`<path d="M53.5 49q6.5-3.5 13 0L60 56Z" fill="${OR}"/>`,
+ c:`<path d="M54.5 49.5q5.5-3 11 0L60 55.5Z" fill="${OR}"/>`,
  o:`<path d="M53 48q7-4 14 0l-2 3H55Z" fill="${OR}"/><path d="M55 51h10q-5 7-10 0Z" fill="${OR2}"/>`,
  O:`<path d="M53.5 48q6.5-3.5 13 0l-2 2.5h-9Z" fill="${OR}"/><ellipse cx="60" cy="53.5" rx="3.6" ry="4.2" fill="${OR2}"/>`
 };
@@ -83,30 +83,56 @@ const M={
  love:['down','h','c',['heart'],'','bob']
 };
 /* Gestes ponctuels (sur tout le corps) : saut, envol, pirouette, salto, danse, chant, coucou, regard */
-const ACT={def:['jump','wave','look','sing','dance','spin','fly','flip'],happy:['jump','spin','flip','jump','fly'],big:['fly','flip','dance','jump','spin'],soft:['look','wave','sing','look'],hold:['jump','look','spin','sing']};
+const ACT={def:['jump','wave','look','sing','dance','spin','fly','flip','wiggle','nod','peck'],happy:['jump','spin','flip','wiggle','fly','nod'],big:['fly','flip','dance','jump','spin'],soft:['look','nod','look','shiver'],hold:['jump','look','spin','sing']};
 const actFor=m=>{const a=actFor0(m);return M[m]&&M[m][0]!='down'?a.filter(x=>x!='wave'):a};
 const actFor0=m=>['oops','sad','sleep','think'].includes(m)?ACT.soft:['happy','wink','hello','idle','cool','love'].includes(m)?ACT.happy:['cheer','party','perfect','dance','fly','sing'].includes(m)?ACT.big:M[m]&&M[m][0]=='hold'?ACT.hold:ACT.def;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* Garde-robe : [nom, prix, dessin] ; l'accessoire porté est dans window.LNW */
+const WEAR={
+ bonnet:['Bonnet de laine',50,`<path d="M30 33q2-25 30-25t30 25Z" ${SC}/><path d="M42 12l5 20M60 8v24M78 12l-5 20" stroke="#fff" stroke-width="2" opacity=".35"/><rect x="27" y="28" width="66" height="10" rx="5" fill="#f7f7f4"/><circle cx="60" cy="6" r="6.5" fill="#f7f7f4"/>`,1],
+ noeud:['Nœud papillon',60,`<path d="M60 68l-17-8v17ZM60 68l17-8v17Z" fill="#d6336c"/><circle cx="60" cy="68.5" r="4.5" fill="#a61e4d"/>`],
+ lunettes:['Lunettes de soleil',80,`<path d="M38 35h19v6q-1 9-9.500 9T38 41ZM63 35h19v6q-1 9-9.500 9T63 41Z" fill="#14212b"/><path d="M57 38h6M38 37l-6-2M82 37l6-2" stroke="#14212b" stroke-width="2.600"/><path d="M42 38.500l5 0M67 38.500l5 0" stroke="#fff" stroke-width="1.800" opacity=".7" stroke-linecap="round"/>`],
+ capitaine:['Casquette de capitaine',100,`<g transform="translate(60 12) scale(1.04) translate(-60 -19)"><path d="M27 22q5-15 33-15t33 15q-2 7-9 8H36q-7-1-9-8Z" fill="#f7f7f4"/><path d="M33 27h54v7H33Z" fill="#16233a"/><path d="M31 34q29 9 58 0q-5 8-29 8t-29-8Z" fill="#0d1726"/><circle cx="60" cy="21" r="5.500" fill="#f2b705"/><path d="M60 17.500v7M56.500 21h7" stroke="#16233a" stroke-width="1.500"/></g>`,1],
+ bouee:['Bouée',120,`<path d="M16 94a44 15 0 0 0 88 0a44 15 0 0 0-88 0Zm16-3a28 7 0 0 1 56 0a28 8 0 0 1-56 0Z" fill="#e8463c" fill-rule="evenodd"/><path d="M19 100l11-5M101 100l-11-5M50 108.500l3-10M70 108.500l-3-10" stroke="#fff" stroke-width="7"/>`],
+ couronne:['Couronne dorée',250,`<path d="M36 27l-3-21 14 10L60 0l13 16L87 6l-3 21Z" fill="#f2b705" stroke="#c99400" stroke-width="1.600" stroke-linejoin="round"/><path d="M36 27h48v6H36Z" fill="#d9a000"/><circle cx="60" cy="18" r="3.400" fill="#d6336c"/><circle cx="44" cy="21" r="2.400" fill="#1e88e5"/><circle cx="76" cy="21" r="2.400" fill="#1e88e5"/>`,1]};
+window.LNWEAR=WEAR;
 window.LNM=Object.keys(M);
 /* classes : "ln" + taille (sm, lg, xl) + "live" (gestes spontanés de temps en temps) + "go" (un geste dès l'apparition) */
-window.LN=function(m,cls){const d=M[m]||M.idle,[a,e,b,x,p,an]=d,c=cls||'ln',ar=ARMS[a];
+window.LN=function(m,cls,wk){const wr=WEAR[wk!==undefined?wk:window.LNW];const d=M[m]||M.idle,[a,e,b,x,p,an]=d,c=cls||'ln',ar=ARMS[a];
  const go=/\bgo\b/.test(c)&&m!='sleep'?' act-'+pick(actFor(m)):'';
  return `<svg class="${c} a-${an}${go}" viewBox="-6 -14 132 150" role="img" aria-label="Line, la mascotte" data-lnm="${m}">`+
  `<ellipse class="lnsh" cx="60" cy="127" rx="30" ry="4" fill="rgba(0,0,0,.12)"/>`+
  x.filter(k=>k=='conf'||k=='spark').map(k=>X[k]).join('')+
  `<g class="lna"><g class="lnb">`+
- `<ellipse cx="47" cy="121" rx="11" ry="5" fill="${OR}"/><ellipse cx="73" cy="121" rx="11" ry="5" fill="${OR}"/>`+
+ `<g class="lnf"><ellipse class="lnf1" cx="46" cy="121" rx="12" ry="5.5" fill="${OR}"/><ellipse class="lnf2" cx="74" cy="121" rx="12" ry="5.5" fill="${OR}"/></g>`+
  `<g class="lnL">${ar[0]}</g><g class="lnR">${ar[1]}</g>`+
- `<ellipse cx="60" cy="72" rx="34" ry="48" fill="${NV}"/>`+
- `<ellipse cx="60" cy="84" rx="24" ry="33" fill="${WH}"/>`+
- `<path d="M56 25q4-9 10-8q-5 3-4 8Z" fill="${NV}"/>`+
- `<path d="M38 44q0-18 22-18t22 18q0 14-22 16q-22-2-22-16Z" fill="${WH}"/>`+
- `<path d="M34 60q26 14 52 0l-2 9q-24 12-48 0Z" ${SC}/><path d="M74 67l8 14-9-2Z" ${SC}/>`+
+ `<path d="M60 21c21 0 32 13 32 30c0 8 6 17 6 32c0 24-15 38-38 38S22 107 22 83c0-15 6-24 6-32c0-17 11-30 32-30Z" fill="${NV}"/>`+
+ `<path d="M60 58c19 0 28 13 28 30c0 18-11 29-28 29S32 106 32 88c0-17 9-30 28-30Z" fill="${WH}"/>`+
+ `<path class="lnh" d="M55 23q1-10 9-12q-3 5-1 8q4-4 8-3q-5 2-5 8Z" fill="${NV}"/>`+
+ `<path d="M60 35c3-7 8-9 13-9c8 0 13 7 13 16c0 12-11 19-26 19S34 54 34 42c0-9 5-16 13-16c5 0 10 2 13 9Z" fill="${WH}"/>`+
+ `<path d="M30 59q30 15 60 0l-1 10q-29 13-58 0Z" ${SC}/><path d="M74 67l8 14-9-2Z" ${SC}/>`+
  `<circle cx="60" cy="76" r="6" fill="#f2b705" stroke="#a87b00" stroke-width="1.4"/><path d="M60 71.5l1.8 4.5-1.8 4.5-1.8-4.5Z" fill="${NV}"/>`+
- `<g class="lnE">${EYES[e]}</g><g class="lnK">${BEAK[b]}</g>`+(PROPS[p]||'')+
+ `<g class="lnE">${EYES[e]}</g><g class="lnK">${BEAK[b]}</g>`+(wr&&!(wr[3]&&p=='phones')?`<g class="lnwr">${wr[2]}</g>`:'')+(PROPS[p]||'')+
  x.filter(k=>k!='conf'&&k!='spark').map(k=>X[k]).join('')+
  `<g class="lnsn">${X.notes}</g>`+
  `</g></g></svg>`};
+/* Scènes : Line dans un petit décor animé (séries de réussites, fins de leçon) */
+const SEA=`<g class="sw2"><path d="M-80 150q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V210H-80Z" style="fill:var(--sea,#0e7486)" opacity=".45"/></g>`,SEA1=`<g class="sw1"><path d="M-80 164q20-13 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V210H-80Z" style="fill:var(--sea,#0e7486)"/></g>`;
+const RAYS=`<g class="srays">${[...Array(12)].map((_,i)=>`<path d="M160 100L146 -90L174 -90Z" transform="rotate(${i*30} 160 100)"/>`).join('')}</g>`;
+const CL=`<g class="scl"><path d="M20 46q2-13 15-12q7-11 18-4q14-2 14 10q8 1 8 8H18q0-2 2-2Z"/><path d="M236 30q2-10 12-9q6-9 15-3q11-2 11 8q7 1 6 6h-45q0-2 1-2Z"/></g>`;
+const SC_={
+ surf:{m:'cheer',b:CL+SEA,f:SEA1,o:`<path d="M100 157q60 17 122-2q-10 18-60 18t-62-16Z" fill="#f2b705"/><path d="M110 160q50 12 100-1" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`},
+ boat:{m:'wink',b:CL+SEA,f:SEA1,o:`<path d="M94 140h132l-17 34H112Z" fill="#b8653a"/><path d="M97 147h126" stroke="#f7f7f4" stroke-width="5"/><path d="M212 140V58" stroke="#7a4a35" stroke-width="5"/><path d="M215 60q34 16 4 48Z" fill="#f7f7f4"/>`,front:1},
+ slide:{m:'happy',b:`<path d="M0 168q80-16 160-8t160 2v48H0Z" class="sice"/><path d="M30 178h70M140 184h90M210 174h60" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`,f:`<g class="ssp"><circle cx="78" cy="162" r="5"/><circle cx="64" cy="154" r="3.500"/><circle cx="56" cy="166" r="4"/><circle cx="46" cy="158" r="2.500"/></g>`,o:''},
+ stage:{m:'dance',b:`<path class="sspot s1" d="M70 0L10 190H120Z"/><path class="sspot s2" d="M250 0L200 190H310Z"/><ellipse cx="160" cy="180" rx="130" ry="16" class="sfl"/>`,f:'',o:''},
+ sky:{m:'fly',b:RAYS+CL,f:'',o:''},
+ rays:{m:'perfect',b:RAYS,f:`<ellipse cx="160" cy="186" rx="90" ry="10" class="sfl"/>`,o:''},
+ ice:{m:'party',b:CL+SEA,f:SEA1,o:`<path d="M92 156q68-13 136 0l-12 22H106Z" class="sice"/><path d="M92 156q68-13 136 0q-68 11-136 0Z" fill="#fff"/>`},
+ night:{m:'sleep',b:`<circle cx="262" cy="42" r="20" fill="#ffd98a"/><g fill="#ffd98a" class="sst"><circle cx="50" cy="40" r="2.500"/><circle cx="100" cy="22" r="2"/><circle cx="200" cy="30" r="2"/><circle cx="30" cy="90" r="2"/></g>`+SEA,f:SEA1,o:`<path d="M92 156q68-13 136 0l-12 22H106Z" class="sice"/>`}};
+window.LNscene=function(k,m,cap){const s=SC_[k]||SC_.rays,l=LN(m||s.m,'ln in').replace('<svg ','<svg x="104" y="36" width="112" height="127" ');
+ return `<div class="scene sc-${k}" role="img" aria-label="Line fait la fête"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">${s.b}<g class="sob">${s.front?l+s.o:s.o+l}</g>${s.f}</svg>${cap?`<b class="scap">${cap}</b>`:''}</div>`};
+/* Les yeux de Line suivent le doigt */
+document.addEventListener('pointerdown',e=>{document.querySelectorAll('svg.ln').forEach(el=>{const p=el.querySelector('.lnp');if(!p)return;const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height*.35,d=Math.hypot(x,y)||1,k=Math.min(1,d/90);p.style.transform=`translate(${(x/d*2.6*k).toFixed(1)}px,${(y/d*2.4*k).toFixed(1)}px)`;clearTimeout(el._ey);el._ey=setTimeout(()=>{p.style.transform=''},1100)})},{passive:true});
 /* Gestes spontanés : toutes les quelques secondes, un Line visible fait un geste au hasard */
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!RM)setInterval(()=>{if(document.hidden)return;document.querySelectorAll('svg.ln.live').forEach(el=>{if(el.dataset.busy||Math.random()<.4)return;const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
@@ -115,6 +141,24 @@ if(!RM)setInterval(()=>{if(document.hidden)return;document.querySelectorAll('svg
 const es=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.LNsay=function(m,t,cls){return `<div class="lnsay ${cls||''}">${LN(m,'ln live go')}<div class="lnbub">${es(t)}</div></div>`};
 /* Phrases de Line (vouvoiement, comme le reste de l'appli) */
+window.LNV={
+ 5:[['Five in a row! Yay!','Cinq d\'affilée ! Youpi !'],['Five in a row! You are on fire!','Cinq d\'affilée ! Vous êtes en feu !']],
+ 10:[['Ten in a row! Amazing!','Dix d\'affilée ! Incroyable !'],['Wow, ten in a row! Let\'s surf!','Waouh, dix d\'affilée ! On surfe !']],
+ 15:[['Fifteen in a row! Unstoppable!','Quinze d\'affilée ! Rien ne vous arrête !']],
+ 20:[['Twenty in a row! You are a legend!','Vingt d\'affilée ! Vous êtes une légende !']],
+ half:[['Halfway there! Keep going!','Déjà la moitié ! On continue !'],['You are doing great!','Vous vous débrouillez très bien !']],
+ end:[['Lesson complete! Great job!','Leçon terminée ! Beau travail !'],['Hooray! You did it!','Hourra ! Vous avez réussi !'],['Well done, sailor!','Bien joué, matelot !'],['One more step! I am proud of you!','Un pas de plus ! Je suis fier de vous !']],
+ perfect:[['Perfect! Not a single mistake!','Parfait ! Pas une seule erreur !'],['Wow, flawless!','Waouh, impeccable !']],
+ fail:[['No worries! We will try again!','Pas de souci ! On réessaiera !']],
+ story:[['What a lovely story!','Quelle belle histoire !'],['I love stories! One more?','J\'adore les histoires ! Encore une ?']],
+ cards:[['Great memory! Cards done!','Quelle mémoire ! Cartes terminées !'],['These words are yours now!','Ces mots sont à vous maintenant !']],
+ level:[['Level up! Hooray!','Niveau supérieur ! Hourra !']],
+ streak:[['Your streak is growing! Yay!','Votre série grandit ! Youpi !']],
+ chest:[['Ooh, treasure!','Oh, un trésor !']],
+ hello:[['Welcome aboard! I am Line!','Bienvenue à bord ! Je suis Line !']],
+ wear:[['Do I look good?','Ça me va bien ?'],['Oh, I love it!','Oh, j\'adore !']],
+ tap:[['Hee hee, that tickles!','Hi hi, ça chatouille !'],['Hello there!','Coucou !'],['Ready to set sail?','Prêt à prendre la mer ?'],['Let\'s learn a new word!','Apprenons un nouveau mot !'],['I can almost fly! Look!','J\'arrive presque à voler ! Regardez !'],['Fish for lunch? Yummy!','Du poisson à midi ? Miam !'],['You can do it!','Vous pouvez le faire !']]
+};
 window.LNP={
  ok:['Bien vu !','Exactement !','Vous avez le pied marin !','Joli coup !','Parfait, on avance !','Rien ne vous arrête !','Très bonne réponse.'],
  ko:['Pas grave : on la revoit à la fin.','Presque ! Regardez bien la réponse.','Chaque erreur fait progresser.','On garde le cap, ça va venir.','Pas de panique, on retente plus tard.'],
