@@ -1,11 +1,11 @@
 /* Grand Line — service worker : appli disponible hors ligne, mises à jour automatiques.
    À chaque mise à jour : node outils/assembler.js <numéro suivant>. */
-const V = '44';
+const V = '45';
 const CACHE = 'grand-line-v' + V;
 const PREFIX = 'grand-line-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const AUDIO = 'grand-line-audio'; /* voix déjà entendues : gardées d'une version à l'autre */
 /* Voix réenregistrées sous le même nom : l'ancienne copie est retirée des téléphones */
-const REFAITES = ['759e84a5', '6899cbe2', '620b73b9'];
+const REFAITES = ['759e84a5', '6899cbe2', '620b73b9', '29485459', '30229516', '7a68ac3d', '314f9e3a', 'b996a7e0', 'b5442a66', '2ed2732c', '48f55c17', 'cc039f04', 'f04a6f9a', '06cd223a', 'c1ebaea6', 'a97844cc', '852fb86e', 'fc040ced', '5c3ab059', '0ee3724e', '0a8a9c05', 'f4e17f28', '6eef7b55', '4a6ac85e', 'de9ff19d', '935adfcb', '178029e5', '2b93a77f', '60a6b3ef', '57cc9741', 'd13b695e', '6963ed6d', '3b4973a0', '5a37468f', '6f94f39d', 'a55cf187', 'e5903084', 'ef0a0ef2', '61788b82', '341b5028', 'd9b5a495', '9ca2ae89', 'd2038b84', '7be3dcd6', '796325f4', 'a3a482fb', '0b7c8b8a', '500f806f', 'c90f0215', '4ff3c1f7', '218ee706', '55d69d61', '1b97cafc', 'b51565e7', '9e6290b1', 'a1c04351', '90ec6c16', 'f67aa336', 'e41dafd7'];
 const q = u => u + '?v=' + V;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './audio/index.json', './fonts/nunito.woff2', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png']
   .concat(['./style.css', './app.js', './license.js', './logo.js', './line.js', './stats.js',

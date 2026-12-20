@@ -48,6 +48,8 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 - Un mot français se lit avec `sayFr`, jamais avec `say`.
 - L'appli s'ouvre toujours sur la copie enregistrée : une mise à jour se voit à la deuxième ouverture, ou avec « Actualiser ».
 - Voix : le nom du fichier est calculé à partir de la voix et du texte. Une voix refaite sous le même nom doit être ajoutée à `REFAITES` dans `sw.js`. Après tout ajout, mettre à jour `audio/index.json`.
+- Mots à deux prononciations (live, close, use, record, increase...) : la voix automatique se trompe souvent sur le mot seul. Donner la prononciation en phonétique, selon le sens français de la carte.
+- Choix multiples : toujours passer par `autres()` (`app.js`), qui écarte les mots de même sens ou de même son.
 - La classe `go` appartient à la mascotte.
 - Deux thèmes sont toujours sombres (4e valeur de `THEMES`).
 - Texte affiché venant de l'utilisateur : toujours `esc()`.
