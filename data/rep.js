@@ -1,0 +1,87 @@
+/* « Que répondez-vous ? » : niveau -> perso|phrase entendue|traduction|bonne réponse|mauvaise 1|mauvaise 2|explication.
+   Une seule réponse convient. Les identifiants sont le niveau et le rang : toujours ajouter à la fin. */
+window.GLREP={
+A1:[
+"theo|How are you today?|Comment allez-vous aujourd'hui ?|I'm fine, thank you.|I'm a cook.|I have thirty years.|How are you? demande comment vous allez, pas votre métier ni votre âge.",
+"mira|How old are you?|Quel âge avez-vous ?|I'm twenty.|I have twenty years.|I'm very well.|L'âge se dit avec be : I am twenty.",
+"bako|Would you like some tea?|Voulez-vous du thé ?|Yes, please.|Yes, I am.|I like the sea.|On accepte une offre avec Yes, please.",
+"ada|Where are you from?|D'où venez-vous ?|I'm from Senegal.|I'm at home.|I go to Senegal.|Where... from demande votre origine.",
+"noor|What time is it?|Quelle heure est-il ?|It's half past two.|It's on Monday.|I have two hours.|On donne l'heure avec It's.",
+"theo|Thank you very much!|Merci beaucoup !|You're welcome.|Yes, please.|I'm sorry.|You're welcome répond à un merci.",
+"oro|Can you swim?|Savez-vous nager ?|No, I can't.|No, I'm not.|No, I don't.|Une question avec can se répond avec can ou can't.",
+"mira|Do you like fish?|Aimez-vous le poisson ?|Yes, I do.|Yes, I am.|Yes, I like.|Do you... se répond par Yes, I do.",
+"ada|Is this your phone?|Est-ce votre téléphone ?|No, it isn't.|No, I don't.|Yes, I am.|Is this... se répond par Yes, it is ou No, it isn't.",
+"noor|What's your job?|Quel est votre métier ?|I'm a teacher.|I'm teacher.|I'm at work.|Devant un métier, on met a ou an.",
+"bako|How much is this fish?|Combien coûte ce poisson ?|It's five dollars.|It's very good.|There are five.|How much demande un prix.",
+"theo|See you tomorrow!|À demain !|See you!|Good morning!|Nice to meet you!|On répond à un au revoir par See you!"
+],
+A2:[
+"mira|What did you do last night?|Qu'avez-vous fait hier soir ?|I watched a film.|I watch a film.|I'm watching a film.|Did demande le passé : watched.",
+"theo|I'm so tired today.|Je suis très fatigué aujourd'hui.|You should get some rest.|Congratulations!|You must be hungry.|Should sert à donner un conseil.",
+"ada|I passed my exam!|J'ai réussi mon examen !|Congratulations!|What a pity.|Never mind.|Pass an exam veut dire réussir, pas passer.",
+"noor|Would you mind opening the window?|Cela vous dérangerait d'ouvrir la fenêtre ?|Not at all.|Yes, I would.|Yes, please.|Not at all signifie : cela ne me dérange pas.",
+"bako|How was your trip?|Comment s'est passé votre voyage ?|It was wonderful, thanks.|It is by bus.|I travel a lot.|How was demande une impression sur le passé.",
+"oro|Shall we meet at six?|On se retrouve à six heures ?|Six is perfect.|Yes, we met.|I meet him at six.|Shall we propose quelque chose pour plus tard.",
+"mira|Have you ever been to Ghana?|Êtes-vous déjà allé au Ghana ?|No, never.|No, I didn't.|Yes, last I go.|Have you ever se répond par Yes, I have ou No, never.",
+"theo|What's the weather like?|Quel temps fait-il ?|It's cloudy and warm.|I like it.|It's three o'clock.|What... like demande une description, pas un goût.",
+"ada|I'm sorry I'm late.|Désolée d'être en retard.|Don't worry about it.|You're welcome.|With pleasure.|Pour accepter des excuses : Don't worry about it.",
+"noor|How long does it take to get there?|Combien de temps faut-il pour y aller ?|About twenty minutes.|About two kilometres.|Twice a week.|How long demande une durée.",
+"bako|What does your sister look like?|À quoi ressemble votre sœur ?|She's tall with short hair.|She likes music.|She's fine, thanks.|Look like demande le physique.",
+"oro|I don't like loud music.|Je n'aime pas la musique forte.|Neither do I.|So do I.|Me too, I like.|Après une négation : Neither do I."
+],
+B1:[
+"ada|How long have you been learning English?|Depuis combien de temps apprenez-vous l'anglais ?|For two years.|Since two years.|Two years ago.|For + durée, since + point de départ.",
+"theo|I've lost my wallet.|J'ai perdu mon portefeuille.|Oh no! Have you checked your bag?|Good for you!|I'm looking forward to it.|On montre de l'empathie, puis on aide.",
+"mira|If you won the lottery, what would you do?|Si vous gagniez à la loterie, que feriez-vous ?|I'd travel around the world.|I travelled around the world.|I'll travelled the world.|L'hypothèse appelle would + verbe de base.",
+"noor|You've been here before, haven't you?|Vous êtes déjà venu ici, n'est-ce pas ?|Yes, twice, actually.|Yes, I am.|No, I don't.|Le question tag attend une confirmation du même temps.",
+"bako|Could you give me a lift to town?|Pourriez-vous me déposer en ville ?|Sure, hop in!|Yes, it's heavy.|I took the stairs.|Give a lift veut dire emmener en voiture.",
+"oro|What do you think of the new schedule?|Que pensez-vous du nouvel emploi du temps ?|To be honest, I'm not convinced.|I'm thinking tomorrow.|I agree with nine o'clock.|To be honest introduit un avis franc.",
+"ada|I didn't get the job.|Je n'ai pas eu le poste.|I'm sorry to hear that.|Sorry, my fault.|That's very kind.|I'm sorry to hear that exprime la compassion.",
+"theo|Do you fancy going out tonight?|Ça vous dit de sortir ce soir ?|I'd love to, but I have to work.|I'd love it last time.|Yes, she's fancy.|Do you fancy = avez-vous envie de.",
+"mira|Would you rather walk or take the bus?|Préférez-vous marcher ou prendre le bus ?|I'd rather walk.|I rather to walk.|Yes, I would.|I'd rather est suivi du verbe sans to.",
+"noor|Is it all right if I sit here?|Puis-je m'asseoir ici ?|Of course, go ahead.|Yes, I am all right.|Never mind the seat.|Go ahead donne la permission.",
+"bako|How come you're so late?|Comment se fait-il que vous soyez si en retard ?|The bus broke down.|I came by bus.|At nine o'clock.|How come demande une raison.",
+"oro|Let me know if you need anything.|Dites-moi si vous avez besoin de quoi que ce soit.|Thanks, I will.|Yes, I know it.|I needed nothing.|I will promet de le faire."
+],
+B2:[
+"noor|I can't make it on Friday after all.|Finalement, je ne pourrai pas venir vendredi.|No problem, shall we reschedule?|What will you make?|Great, see you on Friday.|Make it = réussir à venir.",
+"ada|You could have told me earlier!|Vous auriez pu me le dire plus tôt !|You're right, I should have.|Yes, I could tell.|I'll have told you.|Un reproche au passé appelle should have.",
+"theo|Would you mind if I opened the window?|Cela vous dérangerait-il que j'ouvre la fenêtre ?|Not at all, go ahead.|Yes, please do.|I opened it, thanks.|Mind = être dérangé : pour dire oui, on répond non.",
+"oro|I'm afraid the shipment has been delayed.|Je crains que la livraison ait été retardée.|When can we expect it?|Don't be afraid.|I'm glad it arrived.|I'm afraid adoucit une mauvaise nouvelle, sans parler de peur.",
+"mira|You're not going out in this weather, are you?|Vous n'allez pas sortir par ce temps, si ?|I'm afraid I have to.|Yes, I'm not.|Neither am I.|On confirme avec une excuse polie.",
+"bako|Rumour has it that you're leaving.|Le bruit court que vous partez.|Who told you that?|It has a rumour.|Leave it there.|Rumour has it = on raconte que.",
+"noor|I'd appreciate it if you kept this between us.|J'apprécierais que cela reste entre nous.|You have my word.|I appreciate us.|Between you and who?|You have my word = vous avez ma parole.",
+"ada|Do you reckon we'll finish on time?|Pensez-vous que nous finirons à temps ?|It's touch and go.|I'll reckon later.|At what time?|Touch and go = c'est incertain, ça se joue à peu.",
+"theo|The meeting was a complete waste of time.|La réunion était une pure perte de temps.|Tell me about it!|What was it about?|Then throw it away.|Tell me about it! = à qui le dites-vous !",
+"oro|I'm having second thoughts about the contract.|J'ai des doutes au sujet du contrat.|What's bothering you?|What was the first?|Good, sign it twice.|Have second thoughts = commencer à douter.",
+"mira|Sorry to keep you waiting.|Désolée de vous avoir fait attendre.|That's all right, I've just arrived.|I'll keep it, thanks.|You're waiting for whom?|On rassure la personne qui s'excuse.",
+"bako|I wish I had bought that boat.|Je regrette de ne pas avoir acheté ce bateau.|Maybe another one will come up.|How much did you pay?|Have a nice trip.|I wish + had : il ne l'a pas acheté."
+],
+C1:[
+"noor|I'm not sure I follow you.|Je ne suis pas sûre de vous suivre.|Let me put it another way.|Then walk faster.|Follow me on Monday.|Let me put it another way = je reformule.",
+"oro|With all due respect, that's not what we agreed.|Sauf votre respect, ce n'est pas ce que nous avions convenu.|Let's go back to the contract, then.|Thank you for your respect.|I respect you too.|With all due respect annonce un désaccord ferme.",
+"ada|You're preaching to the converted.|Vous prêchez un convaincu.|Good, then we're on the same page.|I'm not religious.|Shall I start again?|L'idée : la personne est déjà d'accord.",
+"theo|I wouldn't put it past him.|Ça ne m'étonnerait pas de lui.|Really? He seems so honest.|Then put it here.|He's in the past.|Not put it past someone = le croire capable de.",
+"mira|Correct me if I'm wrong, but didn't you say Tuesday?|Corrigez-moi si je me trompe, mais n'aviez-vous pas dit mardi ?|I did, my mistake.|You're correct on Tuesday.|I correct it every week.|I did reconnaît ce qui a été dit.",
+"bako|It's six of one and half a dozen of the other.|C'est bonnet blanc et blanc bonnet.|In that case, let's take the cheaper one.|So twelve in total?|I prefer the six.|L'expression veut dire : les deux se valent.",
+"noor|Could you elaborate on that last point?|Pourriez-vous développer ce dernier point ?|Certainly. Let me give you an example.|It's a full stop.|That was the last one.|Elaborate on = développer.",
+"oro|I'm inclined to agree with you.|Je serais plutôt d'accord avec vous.|But you have some reservations?|How steep is it?|Then we disagree.|Inclined to nuance un accord : il reste un doute.",
+"ada|We'll cross that bridge when we come to it.|Chaque chose en son temps.|Fair enough, one thing at a time.|Is there a toll?|I'd rather take the boat.|On remet le problème à plus tard.",
+"theo|Don't take it to heart, he was only joking.|Ne le prenez pas à cœur, il plaisantait.|I know, but it still stung.|I'll take it home.|My heart is fine.|Sting = piquer, blesser.",
+"mira|I can't thank you enough.|Je ne vous remercierai jamais assez.|It was the least I could do.|Try once more.|That's not enough.|Formule élégante pour répondre à de vifs remerciements.",
+"bako|Between you and me, the deal is off.|Entre nous, l'affaire est tombée à l'eau.|What went wrong?|Switch it on, then.|I stand between you.|The deal is off = c'est annulé."
+],
+C2:[
+"oro|I dare say you've heard the news.|J'imagine que vous avez appris la nouvelle.|Word travels fast.|Don't you dare.|I dared to hear it.|I dare say = je suppose.",
+"noor|He's damning with faint praise, isn't he?|Ses éloges sont si tièdes qu'ils condamnent, non ?|Quite. « Competent » was hardly a compliment.|Yes, he adored it.|He must be fainting.|Un éloge trop tiède vaut une critique.",
+"ada|I'll take that with a pinch of salt.|Je prends cela avec des pincettes.|Wisely so, the source is dubious.|Pepper as well?|I'm glad you believe it.|L'expression marque le scepticisme.",
+"mira|You've hit the nail on the head.|Vous avez mis le doigt dessus.|I only said what everyone was thinking.|Sorry, does it hurt?|I'll fetch a hammer.|C'est un compliment sur la justesse d'une remarque.",
+"theo|That's a bit rich, coming from him.|C'est un peu fort, venant de lui.|Indeed, he's hardly in a position to judge.|He must be wealthy.|Too much butter, perhaps.|A bit rich = gonflé, culotté.",
+"bako|I wouldn't say no to a second opinion.|Un deuxième avis ne serait pas de refus.|Then let me ask a colleague.|So you refuse?|You said no twice.|I wouldn't say no = j'accepterais volontiers.",
+"oro|Far be it from me to interfere, but the figures don't add up.|Loin de moi l'idée de m'en mêler, mais les chiffres ne collent pas.|Please, do go on.|How far is it?|I added them up in my head.|La formule précède une critique polie.",
+"noor|His argument is a house of cards.|Son argument est un château de cartes.|One question and it collapses.|Who's dealing?|It's a solid home.|L'image évoque la fragilité.",
+"ada|Shall we agree to disagree?|Restons-en là, chacun son avis ?|Gladly. No hard feelings.|I disagree to agree.|Yes, you're finally right.|No hard feelings = sans rancune.",
+"mira|You're a sight for sore eyes!|Quel bonheur de vous voir !|It's been far too long!|You should see a doctor.|Do I look that bad?|C'est une formule très chaleureuse.",
+"theo|The proof of the pudding is in the eating.|C'est à l'usage qu'on juge.|Then let's run a trial.|I'd rather have fruit.|Who proved it?|On ne juge qu'en essayant.",
+"bako|Let's not beat about the bush.|Ne tournons pas autour du pot.|Very well: we're out of money.|The garden is lovely.|I never beat anyone.|On attend une réponse directe."
+]};

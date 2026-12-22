@@ -11,15 +11,23 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 | Thèmes et mode clair / sombre | `app.js` › `const THEMES`, `function pal`, `function applyTheme` ; vignettes : `function thCard` |
 | Données de l'utilisateur, contrôle à la lecture | `app.js` › `const D0`, `function clean`, `const save`, `function swapState` |
 | Voix anglaises enregistrées | `app.js` › `const VK`, `function playRec`, `const say` ; fichiers `audio/`, liste `audio/index.json` |
+| Deuxième voix des leçons (phrases 2 et 4 de chaque unité) | `app.js` › `const SVC`, `const svOf` ; ne pas changer l'attribution, les fichiers en dépendent |
+| Fabriquer une voix | `outils/voix.py` (mode d'emploi en tête) |
 | Voix françaises (téléphone) | `app.js` › `const sayFr`, bouton `data-fr` |
 | Voix hors ligne, téléchargement par niveau | `app.js` › `function keepAud`, `const lvAud` ; `sw.js` › `function voice` |
 | Tintements | `app.js` › `function bell`, `function beep`, `const SFX` |
 | Fabrication des exercices | `app.js` › `function mkEx`, `function mk(`, `function plusEx` |
+| Que répondez-vous, Mot intrus, mots à toucher | `app.js` › `function mkRp`, `function mkEr`, `function toks`, `const PROP` ; textes : `data/rep.js` |
+| Sans micro, sans écoute, sans clavier | `app.js` › `const noExo`, `function altEx`, `function fitEx` |
+| Compétences, point faible | `app.js` › `const SKN`, `function skAdd`, `const weak`, `function mkSkill` |
+| Reprise d'une leçon interrompue | `app.js` › `function keepRep`, `function getRep`, `function resume` |
 | Affichage et correction d'un exercice | `app.js` › `function show()`, `function check()`, `function typo`, `function verdict` |
 | Fin de leçon | `app.js` › `function finish()`, `const endHTML` |
 | Cartes, séries de 25 | `app.js` › `const srsN`, `function startSRS`, `function showCard` |
 | Onglets et sous-onglets | `app.js` › `const NAV`, `const SEG`, `const VIEWS` |
 | Accueil et parcours | `app.js` › `function vPath`, `function strip`, `function road`, `function unitHTML` |
+| Décors des histoires | `decors.js` (`MAP` : histoire, décor) ; styles : `.cov`, `.une` |
+| Animations et taille du texte | `app.js` › `const look_` ; `style.css` › `data-an`, `--z` |
 | Histoires, podcasts, dialogues | `app.js` › `function vStory`, `function startStory`, `function startPod`, `function convStart` |
 | Boutique, profil, réglages | `app.js` › `function vShop`, `function vMe`, `function vSet` |
 | Feuille du bas, confirmation de sortie | `app.js` › `function openSheet`, `function askQuit` |
@@ -32,7 +40,7 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 | Appels de Line, Répéter et comparer | `app.js` › `function callRing`, `function shadStart` ; textes : `data/calls.js` |
 | « Pourquoi ? » après une erreur | `app.js` › `function why`, `function diffW` |
 | Brochure | `outils/brochure/brochure.html` (captures à côté), à imprimer en PDF A4 |
-| Contenu des cours | `data/` (`base`, `a1b` à `c2b` : unités ; `d1` à `d5` : paquets ; `defs` : sens et exemples ; `stories`, `st2`, `st3` ; `pods` ; `convos`, `cv2` ; `calls` : appels et sons proches). L'appli lit `data/tout.js`, assemblé par l'outil ci-dessous |
+| Contenu des cours | `data/` (`base`, `a1b` à `c2b`, `c1c` : unités ; `d1` à `d5` : paquets ; `defs` : sens et exemples ; `stories`, `st2`, `st3` (suites), `st4` ; `pods` ; `convos`, `cv2`, `plus` (dialogues et grammaire) ; `rep` : répliques ; `calls` : appels et sons proches). L'appli lit `data/tout.js`, assemblé par l'outil ci-dessous |
 
 ## À chaque changement visible
 
@@ -47,9 +55,11 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 - Les scripts et gestionnaires écrits dans la page (`<script>...`, `onclick=`) sont bloqués : tout va dans un fichier `.js`. Même chose pour une ressource d'un autre site.
 - Un mot français se lit avec `sayFr`, jamais avec `say`.
 - L'appli s'ouvre toujours sur la copie enregistrée : une mise à jour se voit à la deuxième ouverture, ou avec « Actualiser ».
-- Voix : le nom du fichier est calculé à partir de la voix et du texte. Une voix refaite sous le même nom doit être ajoutée à `REFAITES` dans `sw.js`. Après tout ajout, mettre à jour `audio/index.json`.
+- Voix : le nom du fichier est calculé à partir de la clé de voix (`VK`, `VM`) et du texte. Pour refaire toutes les voix, changer le numéro des clés (`oro.3` devient `oro.4`) : le ménage de `sw.js` retire les anciennes des téléphones grâce à `audio/index.json`, qui doit être à jour. Pour une seule voix à corriger, changer un caractère du texte ou passer au numéro suivant.
 - Mots à deux prononciations (live, close, use, record, increase...) : la voix automatique se trompe souvent sur le mot seul. Donner la prononciation en phonétique, selon le sens français de la carte.
 - Choix multiples : toujours passer par `autres()` (`app.js`), qui écarte les mots de même sens ou de même son.
+- Le rang d'une unité dans son niveau est son identifiant : ajouter seulement à la fin.
+- Recettes de toutes les voix, Line comprise : table `VOIX` de `outils/voix.py`.
 - La classe `go` appartient à la mascotte.
 - Deux thèmes sont toujours sombres (4e valeur de `THEMES`).
 - Texte affiché venant de l'utilisateur : toujours `esc()`.

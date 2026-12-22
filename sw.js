@@ -1,14 +1,12 @@
 /* Grand Line — service worker : appli disponible hors ligne, mises à jour automatiques.
    À chaque mise à jour : node outils/assembler.js <numéro suivant>. */
-const V = '45';
+const V = '46';
 const CACHE = 'grand-line-v' + V;
 const PREFIX = 'grand-line-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const AUDIO = 'grand-line-audio'; /* voix déjà entendues : gardées d'une version à l'autre */
-/* Voix réenregistrées sous le même nom : l'ancienne copie est retirée des téléphones */
-const REFAITES = ['759e84a5', '6899cbe2', '620b73b9', '29485459', '30229516', '7a68ac3d', '314f9e3a', 'b996a7e0', 'b5442a66', '2ed2732c', '48f55c17', 'cc039f04', 'f04a6f9a', '06cd223a', 'c1ebaea6', 'a97844cc', '852fb86e', 'fc040ced', '5c3ab059', '0ee3724e', '0a8a9c05', 'f4e17f28', '6eef7b55', '4a6ac85e', 'de9ff19d', '935adfcb', '178029e5', '2b93a77f', '60a6b3ef', '57cc9741', 'd13b695e', '6963ed6d', '3b4973a0', '5a37468f', '6f94f39d', 'a55cf187', 'e5903084', 'ef0a0ef2', '61788b82', '341b5028', 'd9b5a495', '9ca2ae89', 'd2038b84', '7be3dcd6', '796325f4', 'a3a482fb', '0b7c8b8a', '500f806f', 'c90f0215', '4ff3c1f7', '218ee706', '55d69d61', '1b97cafc', 'b51565e7', '9e6290b1', 'a1c04351', '90ec6c16', 'f67aa336', 'e41dafd7'];
 const q = u => u + '?v=' + V;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './audio/index.json', './fonts/nunito.woff2', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png']
-  .concat(['./style.css', './app.js', './license.js', './logo.js', './line.js', './stats.js',
+  .concat(['./style.css', './app.js', './license.js', './logo.js', './line.js', './decors.js', './stats.js',
     './data/tout.js', './data/defs.js'].map(q));
 const EXTRA = ['./vendor/jszip.min.js', './vendor/sql-wasm.js', './vendor/sql-wasm.wasm']; /* import Anki : sans bloquer l'installation si l'un échoue */
 const OFFLINE = () => new Response(
@@ -16,7 +14,15 @@ const OFFLINE = () => new Response(
         { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 const fresh = u => new Request(u, { cache: 'no-cache' });
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(fresh)).then(() => Promise.all(EXTRA.map(u => c.add(fresh(u)).catch(() => {})))))); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => caches.open(AUDIO)).then(c => Promise.all(REFAITES.map(h => c.delete('./audio/' + h + '.mp3')))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()).then(menage)); });
+
+/* Ménage : les voix gardées qui ne sont plus dans la liste (réenregistrées, retirées) quittent les téléphones */
+async function menage() {
+  try {
+    const m = await (await caches.open(CACHE)).match('./audio/index.json'), l = new Set(await m.json()); if (l.size < 1000) return;
+    const c = await caches.open(AUDIO); for (const k of await c.keys()) { const h = (/([0-9a-f]{8})\.mp3/.exec(k.url) || [])[1]; if (h && !l.has(h)) await c.delete(k); }
+  } catch (x) { /* rien de grave : ce sera fait à la prochaine version */ }
+}
 
 /* Voix : le lecteur demande des morceaux (Range) que le cache refuse d'enregistrer.
    On télécharge donc le fichier entier une fois, puis on sert les morceaux nous-mêmes, même hors ligne. */
