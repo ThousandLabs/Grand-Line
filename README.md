@@ -10,3 +10,5 @@ Thousand Labs
 ## Voix
 
 Les voix anglaises sont des voix de synthèse, créées par ordinateur avec Supertonic 3 (Supertone Inc., licence OpenRAIL-M). Voir `outils/voix.py`.
+
+Site de secours (copie automatique) : https://thousandlabs.pages.dev/Grand-Line/

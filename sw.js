@@ -1,12 +1,12 @@
 /* Grand Line — service worker : appli disponible hors ligne, mises à jour automatiques.
    À chaque mise à jour : node outils/assembler.js <numéro suivant>. */
-const V = '46';
+const V = '47';
 const CACHE = 'grand-line-v' + V;
 const PREFIX = 'grand-line-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const AUDIO = 'grand-line-audio'; /* voix déjà entendues : gardées d'une version à l'autre */
 const q = u => u + '?v=' + V;
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './audio/index.json', './fonts/nunito.woff2', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png']
-  .concat(['./style.css', './app.js', './license.js', './logo.js', './line.js', './decors.js', './stats.js',
+const ASSETS = ['./', './index.html', './secours.html', './manifest.webmanifest', './audio/index.json', './fonts/nunito.woff2', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png']
+  .concat(['./style.css', './app.js', './license.js', './secours.js', './logo.js', './line.js', './decors.js', './stats.js',
     './data/tout.js', './data/defs.js'].map(q));
 const EXTRA = ['./vendor/jszip.min.js', './vendor/sql-wasm.js', './vendor/sql-wasm.wasm']; /* import Anki : sans bloquer l'installation si l'un échoue */
 const OFFLINE = () => new Response(

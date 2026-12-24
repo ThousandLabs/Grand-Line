@@ -41,6 +41,7 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 | « Pourquoi ? » après une erreur | `app.js` › `function why`, `function diffW` |
 | Brochure | `outils/brochure/brochure.html` (captures à côté), à imprimer en PDF A4 |
 | Contenu des cours | `data/` (`base`, `a1b` à `c2b`, `c1c` : unités ; `d1` à `d5` : paquets ; `defs` : sens et exemples ; `stories`, `st2`, `st3` (suites), `st4` ; `pods` ; `convos`, `cv2`, `plus` (dialogues et grammaire) ; `rep` : répliques ; `calls` : appels et sons proches). L'appli lit `data/tout.js`, assemblé par l'outil ci-dessous |
+| Site de secours : adresses, clés reprises, transfert | `secours.js` › `CLES`, `LIC`, `TLSEC` ; page d'arrivée `secours.html` |
 
 ## À chaque changement visible
 
@@ -67,3 +68,5 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 ## Mise en ligne
 
 GitHub Pages, branche principale, sans compilation. Auteur des enregistrements : Thousand Labs.
+
+Copie de secours : https://thousandlabs.pages.dev/Grand-Line/ (Cloudflare), refaite toute seule quelques minutes après chaque envoi sur `main` par le programme « miroir » du compte Cloudflare.
