@@ -1,6 +1,6 @@
 /* Grand Line — service worker : appli disponible hors ligne, mises à jour automatiques.
    À chaque mise à jour : node outils/assembler.js <numéro suivant>. */
-const V = '48';
+const V = '49';
 const CACHE = 'grand-line-v' + V;
 const PREFIX = 'grand-line-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const AUDIO = 'grand-line-audio'; /* voix déjà entendues : gardées d'une version à l'autre */
@@ -45,11 +45,13 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(r).then(keep).catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || OFFLINE())));
     return;
   }
-  /* La page : copie enregistrée tout de suite (ouverture immédiate, même sur un réseau lent).
-     Le navigateur vérifie sw.js à chaque ouverture : une nouvelle version s'installe en arrière-plan,
-     l'appli propose « Actualiser », et elle est de toute façon utilisée à l'ouverture suivante. */
+  /* La page : réseau d'abord, donc une nouvelle version s'ouvre du premier coup.
+     Sans réponse au bout de 3 s (réseau lent), hors ligne ou page douteuse (wifi public) : copie enregistrée. */
   if (r.mode === 'navigate' && (path.endsWith('/') || path.endsWith('/index.html'))) {
-    e.respondWith(caches.open(CACHE).then(c => c.match('./index.html')).then(m => m || fetch(r)).catch(() => OFFLINE()));
+    const mine = caches.open(CACHE).then(c => c.match('./index.html'));
+    const net = fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(x => { if (x.ok && !x.redirected && x.type === 'basic') return x; throw 0; });
+    const wait = new Promise(ok => setTimeout(ok, 3000)).then(() => mine).then(m => m || net);
+    e.respondWith(Promise.race([net, wait]).catch(() => mine).then(m => m || OFFLINE()));
     return;
   }
   /* Liste des voix : la plus récente possible */

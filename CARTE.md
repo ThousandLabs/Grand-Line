@@ -58,7 +58,7 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 - Un nouveau champ enregistré dans `S` doit être ajouté à `clean`, sinon il est effacé au démarrage.
 - Les scripts et gestionnaires écrits dans la page (`<script>...`, `onclick=`) sont bloqués : tout va dans un fichier `.js`. Même chose pour une ressource d'un autre site.
 - Un mot français se lit avec `sayFr`, jamais avec `say`.
-- L'appli s'ouvre toujours sur la copie enregistrée : une mise à jour se voit à la deuxième ouverture, ou avec « Actualiser ».
+- Mise à jour automatique : la page vient du réseau (3 s au plus, sinon copie enregistrée, `sw.js`) ; appli restée ouverte : `app.js` › `function majGo`.
 - Voix : le nom du fichier est calculé à partir de la clé de voix (`VK`, `VM`) et du texte. Pour refaire toutes les voix, changer le numéro des clés (`oro.3` devient `oro.4`) : le ménage de `sw.js` retire les anciennes des téléphones grâce à `audio/index.json`, qui doit être à jour. Pour une seule voix à corriger, changer un caractère du texte ou passer au numéro suivant.
 - Mots à deux prononciations (live, close, use, record, increase...) : la voix automatique se trompe souvent sur le mot seul. Donner la prononciation en phonétique, selon le sens français de la carte.
 - Choix multiples : toujours passer par `autres()` (`app.js`), qui écarte les mots de même sens ou de même son.
