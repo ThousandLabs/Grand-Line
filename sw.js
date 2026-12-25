@@ -1,6 +1,6 @@
 /* Grand Line — service worker : appli disponible hors ligne, mises à jour automatiques.
    À chaque mise à jour : node outils/assembler.js <numéro suivant>. */
-const V = '47';
+const V = '48';
 const CACHE = 'grand-line-v' + V;
 const PREFIX = 'grand-line-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const AUDIO = 'grand-line-audio'; /* voix déjà entendues : gardées d'une version à l'autre */

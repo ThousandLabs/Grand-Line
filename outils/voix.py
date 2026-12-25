@@ -11,7 +11,7 @@ liste.json : [["mots", "Hello."], ["bako", "Good morning!"], ["line", "Hooray!"]
 « mots » sert aux mots et aux phrases sans personnage. Les fichiers vont dans audio/, puis audio/index.json est refait.
 Un fichier existant n'est pas remplacé. Chaque voix est réécoutée par reconnaissance vocale : en cas de doute,
 elle est refaite jusqu'à 5 fois, puis signalée « à écouter »."""
-import json, os, re, subprocess, sys
+import difflib, json, os, re, subprocess, sys
 from fractions import Fraction
 import numpy as np
 import sherpa_onnx as so
@@ -24,7 +24,7 @@ NUMERO = '.3'  # le même que dans VK et VM (app.js)
 VOIX = {'mots': (0, .95, 1), 'oro': (9, .95, 1), 'ada': (1, .92, 1), 'bako': (8, 1.05, 1), 'mira': (2, .88, .94),
         'theo': (5, .91, 1), 'noor': (4, .97, 1), 'line': (1, 1.05, 1.14)}
 # mots à deux prononciations : écriture donnée au générateur
-DIRE = {'live':'liv','close':'cloze','lead':'leed','read':'reed','tear':'teer','wound':'woond','used':'yoozd','used to':'yoost to','get used to':'get yoost to','use':'yooz','use up':'yooz up','lives':'livz','she lives':'she livz','refuse':'refuze','he does':'he duz','does':'duz','lead, led, led':'leed, led, led','read, read, read':'reed, red, red','wind, wound, wound':'wined, wownd, wownd','tear, tore, torn':'tair, tore, torn','wear and tear':'wear and tair','tear down':'tair down'}
+DIRE = {'live':'liv','close':'cloze','lead':'leed','read':'reed','tear':'teer','wound':'woond','used':'yoozd','used to':'yoost to','get used to':'get yoost to','use':'yooz','use up':'yooz up','lives':'livz','she lives':'she livz','refuse':'refuze','he does':'he duz','does':'duz','lead, led, led':'leed, led, led','read, read, read':'reed, red, red','wind, wound, wound':'wined, wownd, wownd','tear, tore, torn':'tair, tore, torn','wear and tear':'wear and tair','tear down':'tair down', 'merely':'meerly', 'apocryphal':'a pockriffal', 'buzzed':'buzzd', 'shoestring':'shoe string', 'nineteenth':'nine teenth', 'taxis':'taxees', 'Good taxis are few and far between here.':'Good taxees are few and far between here.', "Helping others is her raison d'être.":'Helping others is her rayzon detra.', 'He was sued for breach of confidence.':'He was sood for breach of confidence.', 'Your coat is here, put it on.':'Your koat is here, put it on.', 'Please find enclosed my CV.':'Please find, enclosed, my CV.'}
 
 def nom(cle, texte):
     h = 0x811c9dc5; b = (cle + NUMERO + '|' + texte.strip()).encode('utf-16-le')
@@ -47,7 +47,15 @@ def main():
         vocoder=S + 'vocoder.int8.onnx', tts_json=S + 'tts.json', unicode_indexer=S + 'unicode_indexer.bin', voice_style=S + 'voice.bin'))))
     oreille = so.OfflineRecognizer.from_transducer(encoder=P + 'encoder.int8.onnx', decoder=P + 'decoder.int8.onnx', joiner=P + 'joiner.int8.onnx',
                                                    tokens=P + 'tokens.txt', num_threads=2, model_type='nemo_transducer')
-    net = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
+    # la reconnaissance écrit à l'américaine et en chiffres : on compare sur une forme commune
+    NB = {'one':'1','two':'2','three':'3','four':'4','five':'5','six':'6','seven':'7','eight':'8','nine':'9','ten':'10','eleven':'11','twelve':'12','thirteen':'13','fourteen':'14','fifteen':'15','sixteen':'16','seventeen':'17','eighteen':'18','nineteen':'19','twenty':'20','thirty':'30','forty':'40','fifty':'50','sixty':'60','seventy':'70','eighty':'80','ninety':'90','hundred':'00','thousand':'000','percent':'%'}
+    US = [('our', 'or'), ('ise', 'ize'), ('ising', 'izing'), ('ised', 'ized'), ('yse', 'yze'), ('tre', 'ter'), ('lling', 'ling'), ('lled', 'led'), ('ller', 'ler'), ('grey', 'gray'), ('tyre', 'tire'), ('practise', 'practice'), ('é', 'e'), ('è', 'e'), ('ogue', 'og'), ('ence', 'ense'), ('cheque', 'check')]
+    def net(s):
+        s = s.lower().replace('%', ' percent').replace('okay', 'ok')
+        for x, y in US: s = s.replace(x, y)
+        s = re.sub(r'[^a-z0-9 ]', '', s.replace('-', ' ').replace("'", '')); return ''.join(NB.get(w, w) for w in s.split()).replace('%', 'percent')
+    # phrases : identiques ; longs paragraphes : 97 % suffisent (noms propres, chiffres)
+    pareil = lambda a, b: net(a) == net(b) or (len(b) > 90 and difflib.SequenceMatcher(None, net(a), net(b), autojunk=False).ratio() > .97)
     for cle, texte in json.load(open(sys.argv[1])):
         f = os.path.join(AUDIO, nom(cle, texte) + '.mp3')
         if os.path.exists(f): continue
@@ -60,7 +68,7 @@ def main():
             g = voix.generate(dire, c); x = finition(echelle(np.array(g.samples, np.float32), 1 / haut), g.sample_rate)
             st = oreille.create_stream(); z = np.zeros(HZ // 2, np.float32); st.accept_waveform(HZ, np.concatenate([z, x, z])); oreille.decode_stream(st)
             entendu = st.result.text.strip()
-            if net(entendu) == net(texte): break
+            if pareil(entendu, texte): break
         else: print('à écouter :', texte, '| entendu :', entendu)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(HZ), '-i', '-', '-b:a', '48k', f], input=x.tobytes(), check=True)
     json.dump(sorted(n[:-4] for n in os.listdir(AUDIO) if n.endswith('.mp3')), open(os.path.join(AUDIO, 'index.json'), 'w'), separators=(',', ':'))

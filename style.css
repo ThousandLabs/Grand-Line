@@ -355,3 +355,8 @@ body.gl-locked{overflow:hidden}#glock{position:fixed;inset:0;z-index:60;backgrou
 :root[data-an="0"] *,:root[data-an="0"] *::before,:root[data-an="0"] *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:359px){.brand .bn{display:none}.wrap{padding:0 14px}}
+
+/* ---------- Textes à lire et examens de niveau ---------- */
+.txc{padding:18px;margin-top:14px}.txp{padding:0 0 14px;margin:0 0 14px;border-bottom:2px solid var(--line)}.txp:last-child{border:0;margin:0;padding:0}.txp .en{font-size:18px;line-height:1.6;margin:0 0 6px}.txp .fr{color:var(--mut);margin:0 0 6px}.txp.now .en{color:var(--sea)}.txw{margin:12px 0 0;color:var(--mut)}
+.lxp{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);margin:0 0 10px}.lxp b{color:var(--sea)}
+.rdp{max-height:42vh;overflow:auto;margin-bottom:14px}.rdp summary{font-weight:800;cursor:pointer}.rdp p{line-height:1.55;margin:10px 0 0}.prompt.rdq{font-size:20px}.lxr{text-align:left}

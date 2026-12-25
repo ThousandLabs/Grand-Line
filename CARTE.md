@@ -11,7 +11,7 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 | Thèmes et mode clair / sombre | `app.js` › `const THEMES`, `function pal`, `function applyTheme` ; vignettes : `function thCard` |
 | Données de l'utilisateur, contrôle à la lecture | `app.js` › `const D0`, `function clean`, `const save`, `function swapState` |
 | Voix anglaises enregistrées | `app.js` › `const VK`, `function playRec`, `const say` ; fichiers `audio/`, liste `audio/index.json` |
-| Deuxième voix des leçons (phrases 2 et 4 de chaque unité) | `app.js` › `const SVC`, `const svOf` ; ne pas changer l'attribution, les fichiers en dépendent |
+| Deuxième voix des leçons (phrases 2, 4, 6 et 8 de chaque unité ; les phrases 6 et 8 n'existent que dans cette voix) | `app.js` › `const SVC`, `const svOf` ; ne pas changer l'attribution, les fichiers en dépendent |
 | Fabriquer une voix | `outils/voix.py` (mode d'emploi en tête) |
 | Voix françaises (téléphone) | `app.js` › `const sayFr`, bouton `data-fr` |
 | Voix hors ligne, téléchargement par niveau | `app.js` › `function keepAud`, `const lvAud` ; `sw.js` › `function voice` |
@@ -37,10 +37,13 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 | Mascotte : dessin, humeurs, gestes | `line.js` › `const M`, `const ACT`, `window.LN` ; mouvements à la fin de `style.css` |
 | Mascotte : scènes, accessoires, phrases | `line.js` › `LNscene`, `const WEAR`, `LNP` (français), `LNV` (anglais, avec sa voix) |
 | Mascotte dans les exercices, voix | `app.js` › `function lzLine`, `const lnV`, `const finLn` |
-| Appels de Line, Répéter et comparer | `app.js` › `function callRing`, `function shadStart` ; textes : `data/calls.js` |
+| Appels de Line, Répéter et comparer | `app.js` › `function callRing`, `function shadStart` ; textes : `data/calls.js`, `data/calls2.js` |
+| Textes à lire | `app.js` › `const TX`, `function startText`, `function txClick` ; contenu : `data/textes.js` |
+| Examens de niveau | `app.js` › `function mkLex`, `function lexEnd`, `function lexSheet` (à ne pas confondre avec `mkTest`, qui sert à sauter un niveau) |
+| Nombre de phrases par unité | `app.js` › `const rS`, `aS` : 8 par unité (4 dans les Pièges), ne jamais écrire 4 en dur |
 | « Pourquoi ? » après une erreur | `app.js` › `function why`, `function diffW` |
 | Brochure | `outils/brochure/brochure.html` (captures à côté), à imprimer en PDF A4 |
-| Contenu des cours | `data/` (`base`, `a1b` à `c2b`, `c1c` : unités ; `d1` à `d5` : paquets ; `defs` : sens et exemples ; `stories`, `st2`, `st3` (suites), `st4` ; `pods` ; `convos`, `cv2`, `plus` (dialogues et grammaire) ; `rep` : répliques ; `calls` : appels et sons proches). L'appli lit `data/tout.js`, assemblé par l'outil ci-dessous |
+| Contenu des cours | `data/` (`base`, `a1b` à `c2b`, `c1c` : unités ; `d1` à `d5` : paquets ; `defs` : sens et exemples ; `stories`, `st2`, `st3` (suites), `st4` ; `pods` ; `convos`, `cv2`, `plus` (dialogues et grammaire) ; `rep`, `rep2` : répliques ; `calls`, `calls2` : appels et sons proches ; `phr` : phrases 5 à 8 de chaque unité ; `textes` ; `dico` : traductions au toucher). L'appli lit `data/tout.js`, assemblé par l'outil ci-dessous |
 | Site de secours : adresses, clés reprises, transfert | `secours.js` › `CLES`, `LIC`, `TLSEC` ; page d'arrivée `secours.html` |
 
 ## À chaque changement visible
