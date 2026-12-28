@@ -45,6 +45,7 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 | Brochure | `outils/brochure/brochure.html` (captures à côté), à imprimer en PDF A4 |
 | Contenu des cours | `data/` (`base`, `a1b` à `c2b`, `c1c` : unités ; `d1` à `d5` : paquets ; `defs` : sens et exemples ; `stories`, `st2`, `st3` (suites), `st4` ; `pods` ; `convos`, `cv2`, `plus` (dialogues et grammaire) ; `rep`, `rep2` : répliques ; `calls`, `calls2` : appels et sons proches ; `phr` : phrases 5 à 8 de chaque unité ; `textes` ; `dico` : traductions au toucher). L'appli lit `data/tout.js`, assemblé par l'outil ci-dessous |
 | Site de secours : adresses, clés reprises, transfert | `secours.js` › `CLES`, `LIC`, `TLSEC` ; page d'arrivée `secours.html` |
+| Licence en ligne (réactivation par le code, un appareil à la fois, serveur Cloudflare `licences`) | `tl-licence.js` (identique dans les 5 applis web) ; branchement : `license.js` › `TLC.ok`, `TLC.sync`, `TLC.revoke` ; rappel de sauvegarde : `app.js` › `TLC.backup` |
 
 ## À chaque changement visible
 
@@ -53,6 +54,7 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 3. README, et la brochure `Grand-Line-presentation.pdf` si une grande fonction ou un prix change.
 
 ## Pièges connus
+- Licence en ligne : ne jamais changer le préfixe `TL-LIC/v1|` ni les noms d'appli (`scoreup`, `grandline`, `budget`, `nexus`, `power`) dans `tl-licence.js` : les licences déjà enregistrées seraient perdues. Le serveur ne reçoit qu'une empreinte du code et l'identifiant aléatoire de l'appareil.
 
 - Ne jamais renommer `grandline.v1`, `grandline_licence`, `tl_*` : progression et licences des utilisateurs.
 - Un nouveau champ enregistré dans `S` doit être ajouté à `clean`, sinon il est effacé au démarrage.
