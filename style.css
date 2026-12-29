@@ -360,3 +360,9 @@ body.gl-locked{overflow:hidden}#glock{position:fixed;inset:0;z-index:60;backgrou
 .txc{padding:18px;margin-top:14px}.txp{padding:0 0 14px;margin:0 0 14px;border-bottom:2px solid var(--line)}.txp:last-child{border:0;margin:0;padding:0}.txp .en{font-size:18px;line-height:1.6;margin:0 0 6px}.txp .fr{color:var(--mut);margin:0 0 6px}.txp.now .en{color:var(--sea)}.txw{margin:12px 0 0;color:var(--mut)}
 .lxp{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);margin:0 0 10px}.lxp b{color:var(--sea)}
 .rdp{max-height:42vh;overflow:auto;margin-bottom:14px}.rdp summary{font-weight:800;cursor:pointer}.rdp p{line-height:1.55;margin:10px 0 0}.prompt.rdq{font-size:20px}.lxr{text-align:left}
+/* Expressions au toucher */
+.w.wx{background:color-mix(in srgb,var(--sea) 22%,transparent);border-radius:6px;box-shadow:0 0 0 2px color-mix(in srgb,var(--sea) 22%,transparent)}
+#pop .pxl{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+#pop .pw{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;display:flex;flex-direction:column;gap:2px}
+#pop .pw small{opacity:.65}#pop .pw b{font-size:15px}
+#pop:has(.pxl){width:266px}

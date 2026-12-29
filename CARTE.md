@@ -16,6 +16,7 @@ Site : https://thousandlabs.github.io/Grand-Line/ — Dépôt : https://github.c
 | Voix françaises (téléphone) | `app.js` › `const sayFr`, bouton `data-fr` |
 | Voix hors ligne, téléchargement par niveau | `app.js` › `function keepAud`, `const lvAud` ; `sw.js` › `function voice` |
 | Tintements | `app.js` › `function bell`, `function beep`, `const SFX` |
+| Réponses proches, « Ma réponse était juste », expressions au toucher | `app.js` › `function eqIdx`, `function alts`, `function synOK`, `function okMe`, `function expAt` ; listes : `data/equiv.js` (`GLEQ`, `GLUK`, `GLIRR`, `GLPV`) |
 | Fabrication des exercices | `app.js` › `function mkEx`, `function mk(`, `function plusEx` |
 | Que répondez-vous, Mot intrus, mots à toucher | `app.js` › `function mkRp`, `function mkEr`, `function toks`, `const PROP` ; textes : `data/rep.js` |
 | Sans micro, sans écoute, sans clavier | `app.js` › `const noExo`, `function altEx`, `function fitEx` |
